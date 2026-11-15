@@ -11,6 +11,13 @@ Each service exposes
 `{"service":"frontend","status":"ok"}` (or `catalog` / `order`). Health checks
 check only the local process and never call another service.
 
+## Team Members
+
+- Ahmad Khaled Mustafa Mayaleh - 12217338
+- Yazeed Khaled Ahmad Besher - 12218356
+
+An-Najah National University - Distributed and Operating Systems - Lab 1
+
 ## Architecture
 
 | Service | Host port | Responsibility |

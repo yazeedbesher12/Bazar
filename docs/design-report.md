@@ -1,5 +1,14 @@
 # Bazar.com: Design and Evaluation
 
+## Team Members
+
+- Ahmad Khaled Mustafa Mayaleh - 12217338
+- Yazeed Khaled Ahmad Besher - 12218356
+
+**University:** An-Najah National University
+**Course:** Distributed and Operating Systems
+**Assignment:** Lab 1 - Bazar.com
+
 Distributed and Operating Systems - Lab 1
 
 ## 1. Introduction
