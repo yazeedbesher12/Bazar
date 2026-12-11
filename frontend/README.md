@@ -103,3 +103,7 @@ command above.
 Step 2 verification on 2026-12-11: **52 tests passed**, including all 32 existing
 tests and 20 new consistency tests. `git diff --check` also passed. No live backend
 replicas or Docker containers were needed or tested.
+
+Step 3 adds [real-HTTP tests, benchmark tooling, and final documentation](../docs/lab2-execution.md).
+See [the measurements and pending integration checks](../docs/lab2-results.md)
+before interpreting cache performance or assuming backend consistency is ready.

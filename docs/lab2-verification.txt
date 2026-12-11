@@ -1,0 +1,1403 @@
+Lab 2 Step 3 verification
+Captured UTC: 2026-12-11T20:57:44.587406+00:00
+Command: python -m unittest discover -s tests -v
+Exit code: 0
+test_ambiguous_decrement_is_not_retried_and_remains_inspectable (test_bazar.BazarServiceTests.test_ambiguous_decrement_is_not_retried_and_remains_inspectable) ... INFO:bazar_catalog_test:Catalog service started
+INFO:bazar_order_test:Order service started
+INFO:bazar_frontend_test:Frontend service started
+INFO:bazar_order_test:order attempt_id=2aa73c8403ca47db90791bdf658b8c81 book_id=1 status=pending
+INFO:bazar_order_test:order attempt_id=2aa73c8403ca47db90791bdf658b8c81 status=unknown
+ok
+test_catalog_rejects_invalid_update_payloads (test_bazar.BazarServiceTests.test_catalog_rejects_invalid_update_payloads) ... INFO:bazar_catalog_test:Catalog service started
+INFO:bazar_order_test:Order service started
+INFO:bazar_frontend_test:Frontend service started
+ok
+test_catalog_updates_and_rejected_combined_update_is_atomic (test_bazar.BazarServiceTests.test_catalog_updates_and_rejected_combined_update_is_atomic) ... INFO:bazar_catalog_test:Catalog service started
+INFO:bazar_order_test:Order service started
+INFO:bazar_frontend_test:Frontend service started
+ok
+test_frontend_forwards_meaningful_errors_and_sanitizes_malformed_data (test_bazar.BazarServiceTests.test_frontend_forwards_meaningful_errors_and_sanitizes_malformed_data) ... INFO:bazar_catalog_test:Catalog service started
+INFO:bazar_order_test:Order service started
+INFO:bazar_frontend_test:Frontend service started
+INFO:bazar_frontend_test:frontend operation=info book_id=9
+INFO:bazar_frontend_test:CACHE MISS book_id=9
+INFO:bazar_frontend_test:frontend operation=info selected_replica=http://catalog:5001
+INFO:bazar_frontend_test:frontend operation=info status=404 code=not_found attempt_id=none
+INFO:bazar_frontend_test:frontend operation=info book_id=1
+INFO:bazar_frontend_test:CACHE MISS book_id=1
+INFO:bazar_frontend_test:frontend operation=info selected_replica=http://catalog:5001
+WARNING:bazar_frontend_test:frontend operation=info malformed response attempt_id=None
+INFO:bazar_frontend_test:frontend operation=purchase book_id=1
+INFO:bazar_frontend_test:frontend operation=purchase selected_replica=http://order:5002
+WARNING:bazar_frontend_test:frontend operation=purchase malformed response attempt_id=None
+ok
+test_frontend_returns_bounded_errors_when_services_are_unavailable (test_bazar.BazarServiceTests.test_frontend_returns_bounded_errors_when_services_are_unavailable) ... INFO:bazar_catalog_test:Catalog service started
+INFO:bazar_order_test:Order service started
+INFO:bazar_frontend_test:Frontend service started
+INFO:bazar_frontend_test:frontend operation=search book_id=None
+INFO:bazar_frontend_test:frontend operation=search selected_replica=http://catalog:5001
+WARNING:bazar_frontend_test:frontend operation=search downstream unavailable
+INFO:bazar_frontend_test:frontend operation=info book_id=1
+INFO:bazar_frontend_test:CACHE MISS book_id=1
+INFO:bazar_frontend_test:frontend operation=info selected_replica=http://catalog:5001
+WARNING:bazar_frontend_test:frontend operation=info downstream unavailable
+INFO:bazar_frontend_test:frontend operation=purchase book_id=1
+INFO:bazar_frontend_test:frontend operation=purchase selected_replica=http://order:5002
+WARNING:bazar_frontend_test:frontend operation=purchase downstream unavailable
+INFO:bazar_frontend_test:frontend operation=search book_id=None
+INFO:bazar_frontend_test:frontend operation=search selected_replica=http://catalog:5001
+INFO:bazar_frontend_test:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_test:frontend operation=info book_id=1
+INFO:bazar_frontend_test:CACHE MISS book_id=1
+INFO:bazar_frontend_test:frontend operation=info selected_replica=http://catalog:5001
+INFO:bazar_frontend_test:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_test:frontend operation=purchase book_id=1
+INFO:bazar_frontend_test:frontend operation=purchase selected_replica=http://order:5002
+WARNING:bazar_frontend_test:frontend operation=purchase downstream unavailable
+ok
+test_health_search_normalization_and_unknown_topic (test_bazar.BazarServiceTests.test_health_search_normalization_and_unknown_topic) ... INFO:bazar_catalog_test:Catalog service started
+INFO:bazar_order_test:Order service started
+INFO:bazar_frontend_test:Frontend service started
+INFO:bazar_frontend_test:frontend operation=search book_id=None
+INFO:bazar_frontend_test:frontend operation=search selected_replica=http://catalog:5001
+INFO:bazar_frontend_test:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_test:frontend operation=search book_id=None
+INFO:bazar_frontend_test:frontend operation=search selected_replica=http://catalog:5001
+INFO:bazar_frontend_test:frontend operation=search status=200 attempt_id=none
+ok
+test_information_for_all_books_and_missing_book_status (test_bazar.BazarServiceTests.test_information_for_all_books_and_missing_book_status) ... INFO:bazar_catalog_test:Catalog service started
+INFO:bazar_order_test:Order service started
+INFO:bazar_frontend_test:Frontend service started
+INFO:bazar_frontend_test:frontend operation=info book_id=1
+INFO:bazar_frontend_test:CACHE MISS book_id=1
+INFO:bazar_frontend_test:frontend operation=info selected_replica=http://catalog:5001
+INFO:bazar_frontend_test:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_test:frontend operation=info book_id=2
+INFO:bazar_frontend_test:CACHE MISS book_id=2
+INFO:bazar_frontend_test:frontend operation=info selected_replica=http://catalog:5001
+INFO:bazar_frontend_test:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_test:frontend operation=info book_id=3
+INFO:bazar_frontend_test:CACHE MISS book_id=3
+INFO:bazar_frontend_test:frontend operation=info selected_replica=http://catalog:5001
+INFO:bazar_frontend_test:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_test:frontend operation=info book_id=4
+INFO:bazar_frontend_test:CACHE MISS book_id=4
+INFO:bazar_frontend_test:frontend operation=info selected_replica=http://catalog:5001
+INFO:bazar_frontend_test:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_test:frontend operation=info book_id=99999
+INFO:bazar_frontend_test:CACHE MISS book_id=99999
+INFO:bazar_frontend_test:frontend operation=info selected_replica=http://catalog:5001
+INFO:bazar_frontend_test:frontend operation=info status=404 code=not_found attempt_id=none
+ok
+test_malformed_catalog_response_never_returns_purchase_success (test_bazar.BazarServiceTests.test_malformed_catalog_response_never_returns_purchase_success) ... INFO:bazar_catalog_test:Catalog service started
+INFO:bazar_order_test:Order service started
+INFO:bazar_frontend_test:Frontend service started
+INFO:bazar_order_test:order attempt_id=071d8ce2e63b4017a2ca4004c4c6f406 book_id=1 status=pending
+INFO:bazar_order_test:order attempt_id=071d8ce2e63b4017a2ca4004c4c6f406 status=unknown
+ok
+test_missing_and_exhausted_books_never_complete (test_bazar.BazarServiceTests.test_missing_and_exhausted_books_never_complete) ... INFO:bazar_catalog_test:Catalog service started
+INFO:bazar_order_test:Order service started
+INFO:bazar_frontend_test:Frontend service started
+INFO:bazar_frontend_test:frontend operation=purchase book_id=99999
+INFO:bazar_frontend_test:frontend operation=purchase selected_replica=http://order:5002
+INFO:bazar_frontend_test:frontend operation=purchase status=404 code=not_found attempt_id=none
+INFO:bazar_frontend_test:frontend operation=purchase book_id=1
+INFO:bazar_frontend_test:frontend operation=purchase selected_replica=http://order:5002
+INFO:bazar_order_test:order attempt_id=2795e0d84c37464e92ba0e118aa3c8ea book_id=1 status=pending
+INFO:bazar_order_test:order attempt_id=2795e0d84c37464e92ba0e118aa3c8ea status=failed
+INFO:bazar_frontend_test:frontend operation=purchase status=409 code=insufficient_stock attempt_id=2795e0d84c37464e92ba0e118aa3c8ea
+ok
+test_persistence_when_databases_are_reinitialized (test_bazar.BazarServiceTests.test_persistence_when_databases_are_reinitialized) ... INFO:bazar_catalog_test:Catalog service started
+INFO:bazar_order_test:Order service started
+INFO:bazar_frontend_test:Frontend service started
+INFO:bazar_frontend_test:frontend operation=purchase book_id=3
+INFO:bazar_frontend_test:frontend operation=purchase selected_replica=http://order:5002
+INFO:bazar_order_test:order attempt_id=8029a5d3ad344b4b9ad4bdb223668509 book_id=3 status=pending
+INFO:bazar_order_test:order attempt_id=8029a5d3ad344b4b9ad4bdb223668509 status=completed
+INFO:bazar_order_test:order attempt_id=8029a5d3ad344b4b9ad4bdb223668509 bought book Xen and the Art of Surviving Undergraduate School.
+INFO:bazar_frontend_test:frontend operation=purchase status=201 attempt_id=8029a5d3ad344b4b9ad4bdb223668509
+ok
+test_successful_purchase_stock_and_completed_snapshot (test_bazar.BazarServiceTests.test_successful_purchase_stock_and_completed_snapshot) ... INFO:bazar_catalog_test:Catalog service started
+INFO:bazar_order_test:Order service started
+INFO:bazar_frontend_test:Frontend service started
+INFO:bazar_frontend_test:frontend operation=purchase book_id=1
+INFO:bazar_frontend_test:frontend operation=purchase selected_replica=http://order:5002
+INFO:bazar_order_test:order attempt_id=67ba6d2c31db4326be1517af5503a895 book_id=1 status=pending
+INFO:bazar_order_test:order attempt_id=67ba6d2c31db4326be1517af5503a895 status=completed
+INFO:bazar_order_test:order attempt_id=67ba6d2c31db4326be1517af5503a895 bought book How to get a good grade in DOS in 40 minutes a day.
+INFO:bazar_frontend_test:frontend operation=purchase status=201 attempt_id=67ba6d2c31db4326be1517af5503a895
+ok
+test_twelve_concurrent_frontend_purchases_from_five_copies (test_bazar.BazarServiceTests.test_twelve_concurrent_frontend_purchases_from_five_copies) ... INFO:bazar_catalog_test:Catalog service started
+INFO:bazar_order_test:Order service started
+INFO:bazar_frontend_test:Frontend service started
+INFO:bazar_frontend_test:frontend operation=purchase book_id=2
+INFO:bazar_frontend_test:frontend operation=purchase selected_replica=http://order:5002
+INFO:bazar_frontend_test:frontend operation=purchase book_id=2
+INFO:bazar_frontend_test:frontend operation=purchase selected_replica=http://order:5002
+INFO:bazar_frontend_test:frontend operation=purchase book_id=2
+INFO:bazar_frontend_test:frontend operation=purchase selected_replica=http://order:5002
+INFO:bazar_frontend_test:frontend operation=purchase book_id=2
+INFO:bazar_frontend_test:frontend operation=purchase selected_replica=http://order:5002
+INFO:bazar_frontend_test:frontend operation=purchase book_id=2
+INFO:bazar_frontend_test:frontend operation=purchase selected_replica=http://order:5002
+INFO:bazar_frontend_test:frontend operation=purchase book_id=2
+INFO:bazar_frontend_test:frontend operation=purchase selected_replica=http://order:5002
+INFO:bazar_frontend_test:frontend operation=purchase book_id=2
+INFO:bazar_frontend_test:frontend operation=purchase selected_replica=http://order:5002
+INFO:bazar_frontend_test:frontend operation=purchase book_id=2
+INFO:bazar_frontend_test:frontend operation=purchase selected_replica=http://order:5002
+INFO:bazar_frontend_test:frontend operation=purchase book_id=2
+INFO:bazar_frontend_test:frontend operation=purchase selected_replica=http://order:5002
+INFO:bazar_frontend_test:frontend operation=purchase book_id=2
+INFO:bazar_frontend_test:frontend operation=purchase selected_replica=http://order:5002
+INFO:bazar_order_test:order attempt_id=ac268aef6cf84eaebb06bd79d94a83f1 book_id=2 status=pending
+INFO:bazar_frontend_test:frontend operation=purchase book_id=2
+INFO:bazar_frontend_test:frontend operation=purchase selected_replica=http://order:5002
+INFO:bazar_frontend_test:frontend operation=purchase book_id=2
+INFO:bazar_frontend_test:frontend operation=purchase selected_replica=http://order:5002
+INFO:bazar_order_test:order attempt_id=59dd1baff16d4cd99f78a930bd7f3a24 book_id=2 status=pending
+INFO:bazar_order_test:order attempt_id=59dd1baff16d4cd99f78a930bd7f3a24 status=completed
+INFO:bazar_order_test:order attempt_id=59dd1baff16d4cd99f78a930bd7f3a24 bought book RPCs for Noobs.
+INFO:bazar_frontend_test:frontend operation=purchase status=201 attempt_id=59dd1baff16d4cd99f78a930bd7f3a24
+INFO:bazar_order_test:order attempt_id=01c09f288f1941e7bf6d8824ee2d6aea book_id=2 status=pending
+INFO:bazar_order_test:order attempt_id=01c09f288f1941e7bf6d8824ee2d6aea status=completed
+INFO:bazar_order_test:order attempt_id=01c09f288f1941e7bf6d8824ee2d6aea bought book RPCs for Noobs.
+INFO:bazar_frontend_test:frontend operation=purchase status=201 attempt_id=01c09f288f1941e7bf6d8824ee2d6aea
+INFO:bazar_order_test:order attempt_id=726072be25a34168841b0a38ce4697b2 book_id=2 status=pending
+INFO:bazar_order_test:order attempt_id=726072be25a34168841b0a38ce4697b2 status=completed
+INFO:bazar_order_test:order attempt_id=726072be25a34168841b0a38ce4697b2 bought book RPCs for Noobs.
+INFO:bazar_frontend_test:frontend operation=purchase status=201 attempt_id=726072be25a34168841b0a38ce4697b2
+INFO:bazar_order_test:order attempt_id=dba757d77bd2424fbfcbb96b7876df2d book_id=2 status=pending
+INFO:bazar_order_test:order attempt_id=dba757d77bd2424fbfcbb96b7876df2d status=completed
+INFO:bazar_order_test:order attempt_id=dba757d77bd2424fbfcbb96b7876df2d bought book RPCs for Noobs.
+INFO:bazar_frontend_test:frontend operation=purchase status=201 attempt_id=dba757d77bd2424fbfcbb96b7876df2d
+INFO:bazar_order_test:order attempt_id=15d8b5e7358f4302b50b34b53c784212 book_id=2 status=pending
+INFO:bazar_order_test:order attempt_id=15d8b5e7358f4302b50b34b53c784212 status=failed
+INFO:bazar_frontend_test:frontend operation=purchase status=409 code=insufficient_stock attempt_id=15d8b5e7358f4302b50b34b53c784212
+INFO:bazar_order_test:order attempt_id=a140a1b70bc540ceb5e76167317d94ea book_id=2 status=pending
+INFO:bazar_order_test:order attempt_id=a140a1b70bc540ceb5e76167317d94ea status=failed
+INFO:bazar_frontend_test:frontend operation=purchase status=409 code=insufficient_stock attempt_id=a140a1b70bc540ceb5e76167317d94ea
+INFO:bazar_order_test:order attempt_id=789eb23c45e84bf8b2b7abdd978f7468 book_id=2 status=pending
+INFO:bazar_order_test:order attempt_id=789eb23c45e84bf8b2b7abdd978f7468 status=failed
+INFO:bazar_frontend_test:frontend operation=purchase status=409 code=insufficient_stock attempt_id=789eb23c45e84bf8b2b7abdd978f7468
+INFO:bazar_order_test:order attempt_id=ac268aef6cf84eaebb06bd79d94a83f1 status=completed
+INFO:bazar_order_test:order attempt_id=ac268aef6cf84eaebb06bd79d94a83f1 bought book RPCs for Noobs.
+INFO:bazar_frontend_test:frontend operation=purchase status=201 attempt_id=ac268aef6cf84eaebb06bd79d94a83f1
+INFO:bazar_order_test:order attempt_id=95dbd5b269384dfa8ba5b8f8cbf40a0f book_id=2 status=pending
+INFO:bazar_order_test:order attempt_id=95dbd5b269384dfa8ba5b8f8cbf40a0f status=failed
+INFO:bazar_frontend_test:frontend operation=purchase status=409 code=insufficient_stock attempt_id=95dbd5b269384dfa8ba5b8f8cbf40a0f
+INFO:bazar_order_test:order attempt_id=b6183e8ad9b64328bfacfe535c307269 book_id=2 status=pending
+INFO:bazar_order_test:order attempt_id=b6183e8ad9b64328bfacfe535c307269 status=failed
+INFO:bazar_frontend_test:frontend operation=purchase status=409 code=insufficient_stock attempt_id=b6183e8ad9b64328bfacfe535c307269
+INFO:bazar_order_test:order attempt_id=13f9723929694413be591ac49a586511 book_id=2 status=pending
+INFO:bazar_order_test:order attempt_id=13f9723929694413be591ac49a586511 status=failed
+INFO:bazar_frontend_test:frontend operation=purchase status=409 code=insufficient_stock attempt_id=13f9723929694413be591ac49a586511
+INFO:bazar_order_test:order attempt_id=e65fdc3a23e648e8b42fae7691d114a3 book_id=2 status=pending
+INFO:bazar_order_test:order attempt_id=e65fdc3a23e648e8b42fae7691d114a3 status=failed
+INFO:bazar_frontend_test:frontend operation=purchase status=409 code=insufficient_stock attempt_id=e65fdc3a23e648e8b42fae7691d114a3
+ok
+test_cli_purchase_output_and_connection_failure_exit_nonzero (test_bazar.ClientTests.test_cli_purchase_output_and_connection_failure_exit_nonzero) ... ok
+test_cli_success_empty_and_missing (test_bazar.ClientTests.test_cli_success_empty_and_missing) ... ok
+test_begin_evicts_cached_book_before_acknowledgement (test_frontend_consistency.ConsistencyTests.test_begin_evicts_cached_book_before_acknowledgement) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1 status=503 code=consistency_unavailable
+ok
+test_blocked_lookups_do_not_advance_round_robin (test_frontend_consistency.ConsistencyTests.test_blocked_lookups_do_not_advance_round_robin) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1 status=503 code=consistency_unavailable
+INFO:bazar_frontend_lab2:frontend operation=info book_id=2
+INFO:bazar_frontend_lab2:CACHE MISS book_id=2
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+ok
+test_completion_fetches_new_state_then_caches_it (test_frontend_consistency.ConsistencyTests.test_completion_fetches_new_state_then_caches_it) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE HIT book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+ok
+test_concurrent_duplicate_begin_and_complete_are_idempotent (test_frontend_consistency.ConsistencyTests.test_concurrent_duplicate_begin_and_complete_are_idempotent) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+ok
+test_conflicting_operations_and_unknown_completion_do_not_unblock (test_frontend_consistency.ConsistencyTests.test_conflicting_operations_and_unknown_completion_do_not_unblock) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+ok
+test_consistency_logs_include_operation_and_book (test_frontend_consistency.ConsistencyTests.test_consistency_logs_include_operation_and_book) ... INFO:bazar_frontend_lab2:Frontend service started
+ok
+test_consistency_protocol_stays_active_when_cache_disabled (test_frontend_consistency.ConsistencyTests.test_consistency_protocol_stays_active_when_cache_disabled) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1 status=503 code=consistency_unavailable
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+ok
+test_delayed_old_response_after_completion_is_not_returned_or_cached (test_frontend_consistency.ConsistencyTests.test_delayed_old_response_after_completion_is_not_returned_or_cached) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1 status=503 code=consistency_unavailable
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE HIT book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+ok
+test_delayed_response_is_rejected_with_caching_disabled (test_frontend_consistency.ConsistencyTests.test_delayed_response_is_rejected_with_caching_disabled) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1 status=503 code=consistency_unavailable
+ok
+test_failed_and_incomplete_updates_keep_lookups_blocked (test_frontend_consistency.ConsistencyTests.test_failed_and_incomplete_updates_keep_lookups_blocked) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1 status=503 code=consistency_unavailable
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=failed pending_updates=1
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1 status=503 code=consistency_unavailable
+ok
+test_failed_update_can_be_safely_rolled_back (test_frontend_consistency.ConsistencyTests.test_failed_update_can_be_safely_rolled_back) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=failed pending_updates=1
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=rolled_back pending_updates=0
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+ok
+test_failed_update_can_later_be_synchronized (test_frontend_consistency.ConsistencyTests.test_failed_update_can_later_be_synchronized) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=failed pending_updates=1
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+ok
+test_invalidation_rejects_in_flight_lookup (test_frontend_consistency.ConsistencyTests.test_invalidation_rejects_in_flight_lookup) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1 status=503 code=consistency_unavailable
+ok
+test_late_duplicate_begin_does_not_reblock_or_evict_fresh_data (test_frontend_consistency.ConsistencyTests.test_late_duplicate_begin_does_not_reblock_or_evict_fresh_data) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE HIT book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+ok
+test_multiple_operations_require_every_completion (test_frontend_consistency.ConsistencyTests.test_multiple_operations_require_every_completion) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb status=pending pending_updates=2
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=1
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1 status=503 code=consistency_unavailable
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb status=rolled_back pending_updates=0
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+ok
+test_obsolete_error_response_is_also_rejected (test_frontend_consistency.ConsistencyTests.test_obsolete_error_response_is_also_rejected) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:frontend operation=info status=404 code=not_found attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1 status=503 code=consistency_unavailable
+ok
+test_old_completion_cannot_release_a_new_update (test_frontend_consistency.ConsistencyTests.test_old_completion_cannot_release_a_new_update) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb status=pending pending_updates=1
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=1
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1 status=503 code=consistency_unavailable
+ok
+test_old_in_flight_response_cannot_overwrite_new_generation_cache (test_frontend_consistency.ConsistencyTests.test_old_in_flight_response_cannot_overwrite_new_generation_cache) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:UPDATE COMPLETE book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=synchronized pending_updates=0
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1 status=503 code=consistency_unavailable
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE HIT book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+ok
+test_other_books_search_and_purchases_keep_working (test_frontend_consistency.ConsistencyTests.test_other_books_search_and_purchases_keep_working) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:CACHE INVALIDATION book_id=1 operation_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=pending pending_updates=1
+INFO:bazar_frontend_lab2:frontend operation=info book_id=2
+INFO:bazar_frontend_lab2:CACHE MISS book_id=2
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=purchase book_id=1
+INFO:bazar_frontend_lab2:frontend operation=purchase selected_replica=http://order1:5002
+WARNING:bazar_frontend_lab2:frontend operation=purchase malformed response attempt_id=None
+ok
+test_protocol_validation_rejects_invalid_requests_without_mutating_state (test_frontend_consistency.ConsistencyTests.test_protocol_validation_rejects_invalid_requests_without_mutating_state) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+ok
+test_capacity_one_evicts_previous_book (test_frontend_lab2.LookupCacheTests.test_capacity_one_evicts_previous_book) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=2
+INFO:bazar_frontend_lab2:CACHE MISS book_id=2
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:CACHE EVICTION book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:CACHE EVICTION book_id=2
+ok
+test_concurrent_cache_get_put_remain_bounded (test_frontend_lab2.LookupCacheTests.test_concurrent_cache_get_put_remain_bounded) ... INFO:bazar_frontend_lab2:Frontend service started
+ok
+test_disabled_caching_always_reads_backend (test_frontend_lab2.LookupCacheTests.test_disabled_caching_always_reads_backend) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+ok
+test_failed_or_invalid_lookup_is_never_cached (test_frontend_lab2.LookupCacheTests.test_failed_or_invalid_lookup_is_never_cached) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=404 code=not_found attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=503 code=service_unavailable attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+WARNING:bazar_frontend_lab2:frontend operation=info malformed response attempt_id=None
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+WARNING:bazar_frontend_lab2:frontend operation=info malformed response attempt_id=None
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+WARNING:bazar_frontend_lab2:frontend operation=info malformed response attempt_id=None
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+WARNING:bazar_frontend_lab2:frontend operation=info downstream unavailable
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+ok
+test_health_and_invalid_purchase_never_contact_replicas (test_frontend_lab2.LookupCacheTests.test_health_and_invalid_purchase_never_contact_replicas) ... INFO:bazar_frontend_lab2:Frontend service started
+ok
+test_invalid_cache_configuration_fails_at_startup (test_frontend_lab2.LookupCacheTests.test_invalid_cache_configuration_fails_at_startup) ... INFO:bazar_frontend_lab2:Frontend service started
+ok
+test_logs_cache_events_and_selected_replica (test_frontend_lab2.LookupCacheTests.test_logs_cache_events_and_selected_replica) ... INFO:bazar_frontend_lab2:Frontend service started
+ok
+test_lru_hit_promotes_entry_before_eviction (test_frontend_lab2.LookupCacheTests.test_lru_hit_promotes_entry_before_eviction) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=2
+INFO:bazar_frontend_lab2:CACHE MISS book_id=2
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE HIT book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=3
+INFO:bazar_frontend_lab2:CACHE MISS book_id=3
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:CACHE EVICTION book_id=2
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE HIT book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=2
+INFO:bazar_frontend_lab2:CACHE MISS book_id=2
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:CACHE EVICTION book_id=3
+ok
+test_miss_then_hit_preserves_raw_response_and_skips_replica_turn (test_frontend_lab2.LookupCacheTests.test_miss_then_hit_preserves_raw_response_and_skips_replica_turn) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE HIT book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+WARNING:bazar_frontend_lab2:frontend operation=search malformed response attempt_id=None
+ok
+test_misses_are_cached_by_book_id (test_frontend_lab2.LookupCacheTests.test_misses_are_cached_by_book_id) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=2
+INFO:bazar_frontend_lab2:CACHE MISS book_id=2
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE HIT book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=2
+INFO:bazar_frontend_lab2:CACHE HIT book_id=2
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+ok
+test_search_purchase_and_update_are_never_cached (test_frontend_lab2.LookupCacheTests.test_search_purchase_and_update_are_never_cached) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE MISS book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=purchase book_id=1
+INFO:bazar_frontend_lab2:frontend operation=purchase selected_replica=http://order1:5002
+INFO:bazar_frontend_lab2:frontend operation=purchase status=201 attempt_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+INFO:bazar_frontend_lab2:frontend operation=purchase book_id=1
+INFO:bazar_frontend_lab2:frontend operation=purchase selected_replica=http://order2:5002
+INFO:bazar_frontend_lab2:frontend operation=purchase status=201 attempt_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:CACHE HIT book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info status=200 attempt_id=none
+ok
+test_failed_purchase_is_never_retried (test_frontend_lab2.ReplicaTests.test_failed_purchase_is_never_retried) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=purchase book_id=1
+INFO:bazar_frontend_lab2:frontend operation=purchase selected_replica=http://order1:5002
+WARNING:bazar_frontend_lab2:frontend operation=purchase downstream unavailable
+INFO:bazar_frontend_lab2:frontend operation=purchase book_id=1
+INFO:bazar_frontend_lab2:frontend operation=purchase selected_replica=http://order2:5002
+WARNING:bazar_frontend_lab2:frontend operation=purchase downstream unavailable
+ok
+test_invalid_replica_lists_fail_at_startup (test_frontend_lab2.ReplicaTests.test_invalid_replica_lists_fail_at_startup) ... ok
+test_legacy_single_replica_fallback (test_frontend_lab2.ReplicaTests.test_legacy_single_replica_fallback) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog:5001
+WARNING:bazar_frontend_lab2:frontend operation=info malformed response attempt_id=None
+INFO:bazar_frontend_lab2:frontend operation=purchase book_id=1
+INFO:bazar_frontend_lab2:frontend operation=purchase selected_replica=http://order:5002
+WARNING:bazar_frontend_lab2:frontend operation=purchase malformed response attempt_id=None
+ok
+test_list_whitespace_trailing_slashes_and_url_precedence (test_frontend_lab2.ReplicaTests.test_list_whitespace_trailing_slashes_and_url_precedence) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+ok
+test_round_robin_and_independent_service_counters (test_frontend_lab2.ReplicaTests.test_round_robin_and_independent_service_counters) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=purchase book_id=1
+INFO:bazar_frontend_lab2:frontend operation=purchase selected_replica=http://order1:5002
+WARNING:bazar_frontend_lab2:frontend operation=purchase malformed response attempt_id=None
+INFO:bazar_frontend_lab2:frontend operation=info book_id=1
+INFO:bazar_frontend_lab2:frontend operation=info selected_replica=http://catalog2:5001
+WARNING:bazar_frontend_lab2:frontend operation=info malformed response attempt_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=purchase book_id=2
+INFO:bazar_frontend_lab2:frontend operation=purchase selected_replica=http://order2:5002
+WARNING:bazar_frontend_lab2:frontend operation=purchase malformed response attempt_id=None
+INFO:bazar_frontend_lab2:frontend operation=purchase book_id=3
+INFO:bazar_frontend_lab2:frontend operation=purchase selected_replica=http://order1:5002
+WARNING:bazar_frontend_lab2:frontend operation=purchase malformed response attempt_id=None
+ok
+test_thread_safe_distribution (test_frontend_lab2.ReplicaTests.test_thread_safe_distribution) ... INFO:bazar_frontend_lab2:Frontend service started
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search book_id=None
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog1:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search selected_replica=http://catalog2:5001
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_lab2:frontend operation=search status=200 attempt_id=none
+ok
+test_unset_lists_use_legacy_defaults (test_frontend_lab2.ReplicaTests.test_unset_lists_use_legacy_defaults) ... INFO:bazar_frontend_defaults:Frontend service started
+INFO:bazar_frontend_defaults:frontend operation=search book_id=None
+INFO:bazar_frontend_defaults:frontend operation=search selected_replica=http://localhost:5001
+INFO:bazar_frontend_defaults:frontend operation=search status=200 attempt_id=none
+INFO:bazar_frontend_defaults:frontend operation=purchase book_id=1
+INFO:bazar_frontend_defaults:frontend operation=purchase selected_replica=http://localhost:5002
+WARNING:bazar_frontend_defaults:frontend operation=purchase malformed response attempt_id=None
+ok
+test_cache_events_are_measured_from_log_records (test_lab2_experiments.ExperimentUnitTests.test_cache_events_are_measured_from_log_records) ... ok
+test_comparisons_require_both_modes_and_distinct_frontends (test_lab2_experiments.ExperimentUnitTests.test_comparisons_require_both_modes_and_distinct_frontends) ... ok
+test_csv_round_trip_preserves_raw_measurements (test_lab2_experiments.ExperimentUnitTests.test_csv_round_trip_preserves_raw_measurements) ... ok
+test_failed_network_measurement_is_retained_and_never_retried (test_lab2_experiments.ExperimentUnitTests.test_failed_network_measurement_is_retained_and_never_retried) ... ok
+test_non_disposable_config_is_rejected (test_lab2_experiments.ExperimentUnitTests.test_non_disposable_config_is_rejected) ... ok
+test_summary_excludes_failed_requests_and_reports_hit_ratio (test_lab2_experiments.ExperimentUnitTests.test_summary_excludes_failed_requests_and_reports_hit_ratio) ... ok
+INFO:lab2_catalog_04811d346c6d4aadbe6eee56bbf4e783:Catalog service started
+INFO:lab2_order_d0ad987caa6d42f286a1e7416a304d9c:Order service started
+INFO:lab2_frontend_06630a3773bd4a42ab717918ebf84a92:Frontend service started
+INFO:lab2_catalog_3fb2229972d04c2aa9bf834896b3fe67:Catalog service started
+INFO:lab2_order_c12ddac74de94dc2a0b0634fe9ed2f1a:Order service started
+INFO:lab2_frontend_2deb3456c61d4df69e634a87e03197a1:Frontend service started
+test_real_http_concurrent_purchases_and_uncached_lookups (test_lab2_host.HostHTTPIntegrationTests.test_real_http_concurrent_purchases_and_uncached_lookups) ... INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:41] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:41] "PATCH /update/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:41] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:41] "POST /cache/updates/1/begin HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:41] "POST /cache/updates/1/complete HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:41] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:41] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:41] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:41] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:41] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:41] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:41] "PATCH /update/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:41] "[35m[1mPOST /purchase/1 HTTP/1.1[0m" 201 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:41] "[35m[1mPOST /purchase/1 HTTP/1.1[0m" 201 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:41] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:41] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "PATCH /update/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "[35m[1mPOST /purchase/1 HTTP/1.1[0m" 201 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "[35m[1mPOST /purchase/1 HTTP/1.1[0m" 201 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "PATCH /update/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "[35m[1mPOST /purchase/1 HTTP/1.1[0m" 201 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "[35m[1mPOST /purchase/1 HTTP/1.1[0m" 201 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "PATCH /update/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "[35m[1mPOST /purchase/1 HTTP/1.1[0m" 201 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "[35m[1mPOST /purchase/1 HTTP/1.1[0m" 201 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "PATCH /update/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "[35m[1mPOST /purchase/1 HTTP/1.1[0m" 201 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "[35m[1mPOST /purchase/1 HTTP/1.1[0m" 201 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "PATCH /update/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "[35m[1mPOST /purchase/1 HTTP/1.1[0m" 201 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "[35m[1mPOST /purchase/1 HTTP/1.1[0m" 201 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "PATCH /update/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "[35m[1mPOST /purchase/1 HTTP/1.1[0m" 201 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "[35m[1mPOST /purchase/1 HTTP/1.1[0m" 201 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "PATCH /update/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "[35m[1mPOST /purchase/1 HTTP/1.1[0m" 201 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "[35m[1mPOST /purchase/1 HTTP/1.1[0m" 201 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+ok
+test_real_http_health_search_and_info (test_lab2_host.HostHTTPIntegrationTests.test_real_http_health_search_and_info) ... INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /health HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /search/distributed%20systems HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /search/distributed%20systems HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /health HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /search/distributed%20systems HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /search/distributed%20systems HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+ok
+test_real_http_manual_invalidation_and_fresh_lookup (test_lab2_host.HostHTTPIntegrationTests.test_real_http_manual_invalidation_and_fresh_lookup) ... INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "POST /cache/updates/1/begin HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "POST /cache/updates/1/complete HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/1 HTTP/1.1" 200 -
+ok
+test_real_http_purchase_decrements_exactly_once (test_lab2_host.HostHTTPIntegrationTests.test_real_http_purchase_decrements_exactly_once) ... INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/2 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/2 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "PATCH /update/2 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "[35m[1mPOST /purchase/2 HTTP/1.1[0m" 201 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "[35m[1mPOST /purchase/2 HTTP/1.1[0m" 201 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 23:57:42] "GET /info/2 HTTP/1.1" 200 -
+ok
+test_catalog_update_synchronizes_price_stock_and_invalidates (test_lab2_live.ReplicatedIntegrationTests.test_catalog_update_synchronizes_price_stock_and_invalidates) ... skipped 'Replicated services pending; set BAZAR_LIVE_CONFIG to a disposable fixture JSON'
+test_concurrent_purchases_and_lookups (test_lab2_live.ReplicatedIntegrationTests.test_concurrent_purchases_and_lookups) ... skipped 'Replicated services pending; set BAZAR_LIVE_CONFIG to a disposable fixture JSON'
+test_live_protocol_blocks_and_resumes (test_lab2_live.ReplicatedIntegrationTests.test_live_protocol_blocks_and_resumes) ... skipped 'Replicated services pending; set BAZAR_LIVE_CONFIG to a disposable fixture JSON'
+test_real_catalog_round_robin (test_lab2_live.ReplicatedIntegrationTests.test_real_catalog_round_robin) ... skipped 'Replicated services pending; set BAZAR_LIVE_CONFIG to a disposable fixture JSON'
+test_real_order_round_robin_and_purchase_invalidation (test_lab2_live.ReplicatedIntegrationTests.test_real_order_round_robin_and_purchase_invalidation) ... skipped 'Replicated services pending; set BAZAR_LIVE_CONFIG to a disposable fixture JSON'
+
+----------------------------------------------------------------------
+Ran 67 tests in 4.481s
+
+OK (skipped=5)
+
+Command: docker --version
+Exit code: 0
+Docker version 29.6.1, build 8900f1d
+
+Command: docker compose version
+Exit code: 0
+Docker Compose version v5.3.0
+
+Command: docker info --format {{.ServerVersion}}|{{.OSType}}
+Exit code: 1
+|
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.

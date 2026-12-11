@@ -1,0 +1,22 @@
+{
+  "disposable": true,
+  "scope": "replicated-docker",
+  "automatic_invalidation": true,
+  "modes": {
+    "enabled": {
+      "frontend_url": "http://localhost:5000",
+      "frontend_log": "D:/bazar-disposable-logs/frontend-enabled.log",
+      "catalog_urls": ["http://localhost:5001", "http://localhost:5004"],
+      "order_urls": ["http://localhost:5002", "http://localhost:5005"],
+      "catalog_targets": ["http://catalog1:5001", "http://catalog2:5001"],
+      "order_targets": ["http://order1:5002", "http://order2:5002"],
+      "order_logs": ["D:/bazar-disposable-logs/order1.log", "D:/bazar-disposable-logs/order2.log"]
+    },
+    "disabled": {
+      "frontend_url": "http://localhost:5003",
+      "frontend_log": "D:/bazar-disposable-logs/frontend-disabled.log",
+      "catalog_urls": ["http://localhost:5001", "http://localhost:5004"],
+      "order_urls": ["http://localhost:5002", "http://localhost:5005"]
+    }
+  }
+}

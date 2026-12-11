@@ -1,0 +1,2 @@
+# Preserve the generated design PDF as binary on Windows checkouts.
+docs/lab2-design.pdf binary
