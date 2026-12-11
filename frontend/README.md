@@ -39,7 +39,7 @@ Compose is intentionally unchanged. Adding variables to a host `.env` file alone
 does not inject them into the current Compose service. The Compose owner must
 pass the new settings to Frontend when configuring replicas.
 
-## Behavior and Step 2
+## Lookup behavior and update coordination
 
 Each forwarded request consumes one turn from its service's selector. Search
 and lookup misses share Catalog's sequence; purchases use Order's independent
@@ -56,12 +56,27 @@ The cache and selectors are process-local, shared by Gunicorn threads. The
 existing single-worker configuration is retained; multiple workers would each
 have their own cache and round-robin sequence. Restarting clears local state.
 
-**Until Step 2, cached price and stock can be stale under concurrent updates.**
-There is no TTL or invalidation after purchases or Catalog updates. Disable
-caching for experiments requiring fresh reads. Step 2 must address invalidation
-and races with in-flight lookups, plus synchronization between replicas and any
-Frontend processes. Catalog/Order replication and database work belong to the
-other team member and are not implemented here.
+Step 2 adds `POST /cache/updates/<book_id>/begin` and
+`POST /cache/updates/<book_id>/complete`. Begin removes cached data and blocks
+lookups before acknowledging. A book remains blocked until all pending operations
+are confirmed synchronized or safely rolled back. Failed or incomplete operations
+stay blocked without a timeout. Generation checks reject obsolete in-flight
+responses even if an update completes before the response arrives. These checks
+also apply when `CACHE_ENABLED=false`. Blocked/obsolete lookups return a structured
+503 with code `consistency_unavailable` and `Retry-After: 1`.
+
+See [the Catalog integration contract](../docs/cache-invalidation-api.md) for
+complete JSON examples, idempotency rules, failure recovery, and restart limits.
+The Frontend endpoints do not perform database writes or verify replica agreement.
+Catalog must call them around **every** stock/price mutation, including purchase
+decrements, and confirm synchronization before completing an operation. Until
+Catalog integrates the protocol, cached values can still become stale. Catalog,
+Order, their databases, and Compose are unchanged.
+
+Step 3 should integrate and verify this protocol with real Catalog replicas,
+coordinate recovery after restarts, and address multiple Frontend processes and
+durable update tracking. Completed operation IDs are retained in memory for
+idempotency and currently have no expiration or size bound.
 
 Run all tests from the repository root:
 
@@ -72,8 +87,19 @@ python -m unittest discover -s tests -v
 Tests use mocked HTTP and temporary Lab 1 databases. They do not require backend
 replicas or prove real container networking or replica/database consistency.
 
-Verification on 2026-12-11: all 32 tests passed (14 existing tests and 18 new
+Step 1 verification on 2026-12-11: all 32 tests passed (14 existing tests and 18
 Frontend tests). Coverage includes concurrent replica distribution, independent
 counters, legacy single-replica settings, cache hits/misses and capacity bounds,
 LRU eviction, disabled caching, raw response preservation, failure exclusion,
 cache/replica logging, configuration validation, and no purchase retries.
+
+Step 2 adds deterministic tests in `tests/test_frontend_consistency.py`, using
+thread events to pause Catalog responses while invalidation and completion run.
+They exercise overlapping operations, duplicates, safe rollback, failed and
+incomplete updates, obsolete success/error responses, cache-disabled consistency,
+and preservation of unrelated request behavior. Run the full suite with the
+command above.
+
+Step 2 verification on 2026-12-11: **52 tests passed**, including all 32 existing
+tests and 20 new consistency tests. `git diff --check` also passed. No live backend
+replicas or Docker containers were needed or tested.

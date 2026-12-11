@@ -56,13 +56,17 @@ class RoundRobin:
 
 
 class LRUCache:
-    """Bounded process-local cache of immutable successful lookup JSON bytes."""
+    """Serialize cache access, update tracking, and lookup generation checks."""
 
     def __init__(self, capacity):
         if capacity <= 0:
             raise ValueError("CACHE_CAPACITY must be a positive integer")
         self._capacity = capacity
         self._entries = OrderedDict()
+        self._generations = {}
+        self._pending = {}
+        # Retain completed IDs so delayed duplicate requests cannot reopen updates.
+        self._operations = {}
         self._lock = Lock()
 
     def get(self, book_id):
@@ -74,12 +78,72 @@ class LRUCache:
 
     def put(self, book_id, content):
         with self._lock:
-            self._entries[book_id] = content
-            self._entries.move_to_end(book_id)
-            if len(self._entries) > self._capacity:
-                evicted_id, _ = self._entries.popitem(last=False)
-                return evicted_id
-            return None
+            if self._pending.get(book_id):
+                return None
+            return self._put_locked(book_id, content)
+
+    def _put_locked(self, book_id, content):
+        self._entries[book_id] = content
+        self._entries.move_to_end(book_id)
+        if len(self._entries) > self._capacity:
+            evicted_id, _ = self._entries.popitem(last=False)
+            return evicted_id
+        return None
+
+    def start_lookup(self, book_id, use_cache):
+        with self._lock:
+            generation = self._generations.get(book_id, 0)
+            if self._pending.get(book_id):
+                return generation, None, True
+            content = self._entries.get(book_id) if use_cache else None
+            if content is not None:
+                self._entries.move_to_end(book_id)
+            return generation, content, False
+
+    def finish_lookup(self, book_id, generation, content):
+        with self._lock:
+            if self._pending.get(book_id) or self._generations.get(book_id, 0) != generation:
+                return False, None
+            evicted_id = self._put_locked(book_id, content) if content is not None else None
+            return True, evicted_id
+
+    def _update_status_locked(self, book_id, operation_id):
+        pending = len(self._pending.get(book_id, ()))
+        return {"book_id": book_id, "operation_id": operation_id,
+                "status": self._operations[operation_id][1],
+                "pending_updates": pending, "lookups_blocked": pending > 0}
+
+    def begin_update(self, book_id, operation_id):
+        with self._lock:
+            existing = self._operations.get(operation_id)
+            if existing is not None:
+                if existing[0] != book_id:
+                    raise ValueError("Operation ID already belongs to another book")
+                return self._update_status_locked(book_id, operation_id)
+            self._entries.pop(book_id, None)
+            self._generations[book_id] = self._generations.get(book_id, 0) + 1
+            self._operations[operation_id] = (book_id, "pending")
+            self._pending.setdefault(book_id, set()).add(operation_id)
+            return self._update_status_locked(book_id, operation_id)
+
+    def complete_update(self, book_id, operation_id, outcome):
+        with self._lock:
+            existing = self._operations.get(operation_id)
+            if existing is None:
+                raise KeyError("Unknown operation ID")
+            if existing[0] != book_id:
+                raise ValueError("Operation ID belongs to another book")
+            if existing[1] in ("synchronized", "rolled_back"):
+                if existing[1] != outcome:
+                    raise ValueError("Operation already completed with another outcome")
+            else:
+                self._operations[operation_id] = (book_id, outcome)
+                if outcome in ("synchronized", "rolled_back"):
+                    self._pending[book_id].remove(operation_id)
+                    if not self._pending[book_id]:
+                        del self._pending[book_id]
+                    self._generations[book_id] += 1
+            return self._update_status_locked(book_id, operation_id)
 
 
 app.config["CATALOG_URLS"] = replica_urls("CATALOG")
@@ -103,6 +167,9 @@ ERROR_MESSAGES = {
     "bad_upstream": "Invalid downstream response.",
     "outcome_unknown": "Purchase outcome is unknown; do not retry automatically.",
     "http_error": "Request could not be handled.",
+    "consistency_unavailable": "Book temporarily unavailable while catalog consistency is uncertain.",
+    "update_not_found": "Update operation not found.",
+    "update_conflict": "Update operation conflicts with its recorded state.",
 }
 
 
@@ -171,17 +238,43 @@ def reject_constant(value):
 
 
 def forward(operation, path, item_number=None):
+    app.logger.info("frontend operation=%s book_id=%s", operation, item_number)
+    if operation != "info":
+        return forward_request(operation, path, item_number)
+
+    use_cache = app.config["CACHE_ENABLED"]
+    generation, content, blocked = lookup_cache.start_lookup(item_number, use_cache)
+    if blocked:
+        return consistency_error(item_number)
+    if content is not None:
+        app.logger.info("CACHE HIT book_id=%s", item_number)
+        app.logger.info("frontend operation=info status=200 attempt_id=none")
+        return Response(content, status=200, mimetype="application/json")
+    if use_cache:
+        app.logger.info("CACHE MISS book_id=%s", item_number)
+
+    # No cache lock is held across HTTP or JSON validation. Check even error
+    # responses afterwards: an old 404 can be obsolete after a completed update.
+    response = app.make_response(forward_request(operation, path, item_number))
+    content = response.get_data() if use_cache and response.status_code == 200 else None
+    accepted, evicted_id = lookup_cache.finish_lookup(item_number, generation, content)
+    if not accepted:
+        return consistency_error(item_number)
+    if evicted_id is not None:
+        app.logger.info("CACHE EVICTION book_id=%s", evicted_id)
+    return response
+
+
+def consistency_error(book_id):
+    app.logger.info("frontend operation=info book_id=%s status=503 code=consistency_unavailable", book_id)
+    response = app.make_response(error_response("consistency_unavailable", 503))
+    response.headers["Retry-After"] = "1"
+    return response
+
+
+def forward_request(operation, path, item_number):
     purchase = operation == "purchase"
     known_attempt_id = None
-    app.logger.info("frontend operation=%s book_id=%s", operation, item_number)
-    use_cache = operation == "info" and app.config["CACHE_ENABLED"]
-    if use_cache:
-        content = lookup_cache.get(item_number)
-        if content is not None:
-            app.logger.info("CACHE HIT book_id=%s", item_number)
-            app.logger.info("frontend operation=info status=200 attempt_id=none")
-            return Response(content, status=200, mimetype="application/json")
-        app.logger.info("CACHE MISS book_id=%s", item_number)
     base_url = (order_replicas if purchase else catalog_replicas).next_url()
     app.logger.info("frontend operation=%s selected_replica=%s", operation, base_url)
     try:
@@ -199,10 +292,6 @@ def forward(operation, path, item_number=None):
                     known_attempt_id = candidate
             expected_status = 201 if purchase else 200
             if response.status_code == expected_status and valid_success(operation, data, item_number):
-                if use_cache:
-                    evicted_id = lookup_cache.put(item_number, response.content)
-                    if evicted_id is not None:
-                        app.logger.info("CACHE EVICTION book_id=%s", evicted_id)
                 app.logger.info(
                     "frontend operation=%s status=%s attempt_id=%s", operation,
                     response.status_code, data.get("attempt_id", "none") if purchase else "none",
@@ -245,6 +334,40 @@ def search(topic):
 @app.get("/info/<int:item_number>")
 def info(item_number):
     return forward("info", f"/info/{item_number}", item_number)
+
+
+def update_request(item_number, complete=False):
+    data = request.get_json(silent=True)
+    expected_keys = {"operation_id", "outcome"} if complete else {"operation_id"}
+    if (not 1 <= item_number <= MAX_INTEGER or not isinstance(data, dict)
+            or set(data) != expected_keys or not valid_attempt_id(data.get("operation_id"))):
+        return error_response("invalid_input", 400)
+    operation_id = data["operation_id"]
+    if complete and data["outcome"] not in ("synchronized", "rolled_back", "failed"):
+        return error_response("invalid_input", 400)
+    try:
+        if complete:
+            result = lookup_cache.complete_update(item_number, operation_id, data["outcome"])
+        else:
+            result = lookup_cache.begin_update(item_number, operation_id)
+    except KeyError:
+        return error_response("update_not_found", 404)
+    except ValueError:
+        return error_response("update_conflict", 409)
+    app.logger.info("%s book_id=%s operation_id=%s status=%s pending_updates=%s",
+                    "UPDATE COMPLETE" if complete else "CACHE INVALIDATION",
+                    item_number, operation_id, result["status"], result["pending_updates"])
+    return jsonify(result), 200
+
+
+@app.post("/cache/updates/<int:item_number>/begin")
+def begin_update(item_number):
+    return update_request(item_number)
+
+
+@app.post("/cache/updates/<int:item_number>/complete")
+def complete_update(item_number):
+    return update_request(item_number, complete=True)
 
 
 @app.post("/purchase/<int:item_number>")
