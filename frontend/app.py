@@ -2,9 +2,11 @@ import json
 import logging
 import os
 import sys
+from collections import OrderedDict
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
-from urllib.parse import quote
+from threading import Lock
+from urllib.parse import quote, urlsplit
 
 import requests
 from flask import Flask, Response, jsonify, request
@@ -15,6 +17,78 @@ logging.basicConfig(level=logging.INFO, stream=sys.stdout)
 app = Flask(__name__, static_folder=None)
 app.config["CATALOG_URL"] = os.environ.get("CATALOG_URL", "http://localhost:5001")
 app.config["ORDER_URL"] = os.environ.get("ORDER_URL", "http://localhost:5002")
+
+
+def replica_urls(service):
+    value = os.environ.get(f"{service}_URLS", "").strip()
+    urls = value.split(",") if value else [app.config[f"{service}_URL"]]
+    urls = tuple(url.strip().rstrip("/") for url in urls)
+    for url in urls:
+        parsed = urlsplit(url)
+        # Accessing port also rejects nonnumeric and out-of-range port values.
+        port = parsed.port
+        if (parsed.scheme not in ("http", "https") or not parsed.hostname
+                or port == 0 or parsed.query or parsed.fragment):
+            raise ValueError(f"{service}_URLS must contain HTTP(S) replica URLs")
+    return urls
+
+
+def cache_enabled():
+    value = os.environ.get("CACHE_ENABLED", "true").strip().lower()
+    if value not in ("true", "false", "1", "0", "yes", "no", "on", "off"):
+        raise ValueError("CACHE_ENABLED must be a boolean")
+    return value in ("true", "1", "yes", "on")
+
+
+class RoundRobin:
+    """Select a replica atomically; each service owns an independent selector."""
+
+    def __init__(self, urls):
+        self._urls = tuple(urls)
+        self._index = 0
+        self._lock = Lock()
+
+    def next_url(self):
+        with self._lock:
+            url = self._urls[self._index]
+            self._index = (self._index + 1) % len(self._urls)
+            return url
+
+
+class LRUCache:
+    """Bounded process-local cache of immutable successful lookup JSON bytes."""
+
+    def __init__(self, capacity):
+        if capacity <= 0:
+            raise ValueError("CACHE_CAPACITY must be a positive integer")
+        self._capacity = capacity
+        self._entries = OrderedDict()
+        self._lock = Lock()
+
+    def get(self, book_id):
+        with self._lock:
+            content = self._entries.get(book_id)
+            if content is not None:
+                self._entries.move_to_end(book_id)
+            return content
+
+    def put(self, book_id, content):
+        with self._lock:
+            self._entries[book_id] = content
+            self._entries.move_to_end(book_id)
+            if len(self._entries) > self._capacity:
+                evicted_id, _ = self._entries.popitem(last=False)
+                return evicted_id
+            return None
+
+
+app.config["CATALOG_URLS"] = replica_urls("CATALOG")
+app.config["ORDER_URLS"] = replica_urls("ORDER")
+app.config["CACHE_ENABLED"] = cache_enabled()
+app.config["CACHE_CAPACITY"] = int(os.environ.get("CACHE_CAPACITY", "128"))
+catalog_replicas = RoundRobin(app.config["CATALOG_URLS"])
+order_replicas = RoundRobin(app.config["ORDER_URLS"])
+lookup_cache = LRUCache(app.config["CACHE_CAPACITY"])
 
 HTTP_TIMEOUT = (2, 45)  # Allow Order's sequential HTTP calls and short DB writes.
 MAX_INTEGER = 2**63 - 1
@@ -99,8 +173,17 @@ def reject_constant(value):
 def forward(operation, path, item_number=None):
     purchase = operation == "purchase"
     known_attempt_id = None
-    base_url = app.config["ORDER_URL" if purchase else "CATALOG_URL"]
     app.logger.info("frontend operation=%s book_id=%s", operation, item_number)
+    use_cache = operation == "info" and app.config["CACHE_ENABLED"]
+    if use_cache:
+        content = lookup_cache.get(item_number)
+        if content is not None:
+            app.logger.info("CACHE HIT book_id=%s", item_number)
+            app.logger.info("frontend operation=info status=200 attempt_id=none")
+            return Response(content, status=200, mimetype="application/json")
+        app.logger.info("CACHE MISS book_id=%s", item_number)
+    base_url = (order_replicas if purchase else catalog_replicas).next_url()
+    app.logger.info("frontend operation=%s selected_replica=%s", operation, base_url)
     try:
         # Disable redirects as well as retries so POST cannot be replayed.
         with requests.request(
@@ -116,6 +199,10 @@ def forward(operation, path, item_number=None):
                     known_attempt_id = candidate
             expected_status = 201 if purchase else 200
             if response.status_code == expected_status and valid_success(operation, data, item_number):
+                if use_cache:
+                    evicted_id = lookup_cache.put(item_number, response.content)
+                    if evicted_id is not None:
+                        app.logger.info("CACHE EVICTION book_id=%s", evicted_id)
                 app.logger.info(
                     "frontend operation=%s status=%s attempt_id=%s", operation,
                     response.status_code, data.get("attempt_id", "none") if purchase else "none",
