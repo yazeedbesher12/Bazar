@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 @contextmanager
-def service(directory, kind, environment):
+def service(directory, kind, environment, server=None):
     name = f"lab2_{kind}_{uuid4().hex}"
     spec = importlib.util.spec_from_file_location(name, ROOT / kind / "app.py")
     module = importlib.util.module_from_spec(spec)
@@ -36,7 +36,10 @@ def service(directory, kind, environment):
     module.app.logger.addHandler(handler)
     module.app.logger.setLevel(logging.INFO)
     module.app.logger.propagate = False
-    server = make_server("127.0.0.1", 0, module.app, threaded=True)
+    if server is None:
+        server = make_server("127.0.0.1", 0, module.app, threaded=True)
+    else:
+        server.app = module.app
     thread = Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
@@ -59,7 +62,7 @@ def host_fixture():
             directory = Path(temporary) / mode
             directory.mkdir()
             catalog, catalog_log = stack.enter_context(service(directory, "catalog", {
-                "CATALOG_DB_PATH": str(directory / "catalog.sqlite3")}))
+                "CATALOG_FRONTEND_URLS": "", "CATALOG_DB_PATH": str(directory / "catalog.sqlite3")}))
             order, order_log = stack.enter_context(service(directory, "order", {
                 "ORDER_DB_PATH": str(directory / "order.sqlite3"), "CATALOG_URL": catalog}))
             frontend, frontend_log = stack.enter_context(service(directory, "frontend", {

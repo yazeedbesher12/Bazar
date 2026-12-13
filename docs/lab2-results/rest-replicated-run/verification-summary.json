@@ -1,0 +1,25 @@
+{
+  "tests": 139,
+  "seconds": 576.179,
+  "passed": 139,
+  "failed": 0,
+  "skipped": 0,
+  "live": 5,
+  "benchmark_purchases": 660,
+  "benchmark_events": 1980,
+  "benchmark_catalog_operations": 1332,
+  "final_catalog_operations": 1350,
+  "final_order_states": {
+    "completed": 672
+  },
+  "backend_sql_matches": true,
+  "consistency_checkpoints": 24,
+  "volumes": {
+    "catalog-primary": "bazar-rest-phase5-3jmw3f08_rest_catalog_primary_data",
+    "catalog-secondary": "bazar-rest-phase5-3jmw3f08_rest_catalog_secondary_data",
+    "frontend": "bazar-rest-phase5-3jmw3f08_rest_frontend_data",
+    "frontend-disabled": "bazar-rest-phase5-3jmw3f08_rest_frontend_disabled_data",
+    "order-primary": "bazar-rest-phase5-3jmw3f08_rest_order_primary_data",
+    "order-secondary": "bazar-rest-phase5-3jmw3f08_rest_order_secondary_data"
+  }
+}

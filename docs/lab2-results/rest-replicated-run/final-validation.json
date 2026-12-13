@@ -1,0 +1,18 @@
+{
+  "compilation": "passed",
+  "diff_check": "passed",
+  "historical_files_unchanged": 35,
+  "application_and_rest_compose_files_unchanged_in_phase5": 16,
+  "resolved_local_markdown_links": 113,
+  "credential_and_artifact_scan": "passed; both Phase 4 and Phase 5 deployment tokens checked",
+  "zip_archives_checked_including_nested": 4,
+  "derived_protocol_pair_statistics": "passed; 600 sums reuse 1200 existing requests",
+  "git": {
+    "branch": "main",
+    "head": "32814a8",
+    "staged": 0,
+    "modified_tracked": 24,
+    "untracked_entries": 28
+  },
+  "intended_submission_files": 120
+}

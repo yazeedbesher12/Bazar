@@ -1,0 +1,2514 @@
+{
+  "checkpoints": [
+    {
+      "label": "round-0-disabled-start",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 130,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 1
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 1,
+      "catalog_journal_sha256": "3b9bd492cc5ecd281ca2de0f32b73be01997028dbdc9d5defe36883c93e7b228",
+      "order_attempts": 0,
+      "order_events": 0,
+      "order_history_sha256": "22b38a561d3295b8177b90d2411241d9a5ef7a7639fdcb631925bf7e8a6bcc9e",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 0
+    },
+    {
+      "label": "round-0-disabled-lookups",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 130,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 1
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 1,
+      "catalog_journal_sha256": "3b9bd492cc5ecd281ca2de0f32b73be01997028dbdc9d5defe36883c93e7b228",
+      "order_attempts": 0,
+      "order_events": 0,
+      "order_history_sha256": "22b38a561d3295b8177b90d2411241d9a5ef7a7639fdcb631925bf7e8a6bcc9e",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 0
+    },
+    {
+      "label": "round-0-disabled-updates",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 130,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 112
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 112,
+      "catalog_journal_sha256": "50839943a56c99a0b7a3d186d64e10ab25424088c504c731ec5b9522218c4f99",
+      "order_attempts": 0,
+      "order_events": 0,
+      "order_history_sha256": "22b38a561d3295b8177b90d2411241d9a5ef7a7639fdcb631925bf7e8a6bcc9e",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 0
+    },
+    {
+      "label": "round-0-disabled-purchases",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 20,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 222
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 222,
+      "catalog_journal_sha256": "d1aa3421413dc63ee3209cef265ce300900cc82740ab3075a20281e81fb15042",
+      "order_attempts": 110,
+      "order_events": 330,
+      "order_history_sha256": "baf36bfc5fa2b3307f163227106e57eb0072d8a287d09d2c511186015e47113d",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 110
+    },
+    {
+      "label": "round-0-enabled-start",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 130,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 223
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 223,
+      "catalog_journal_sha256": "703533da4beaf9ab7644f555e297774d3c7f4dc2cbf7145fff5821ba4ef76612",
+      "order_attempts": 110,
+      "order_events": 330,
+      "order_history_sha256": "baf36bfc5fa2b3307f163227106e57eb0072d8a287d09d2c511186015e47113d",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 110
+    },
+    {
+      "label": "round-0-enabled-lookups",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 130,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 223
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 223,
+      "catalog_journal_sha256": "703533da4beaf9ab7644f555e297774d3c7f4dc2cbf7145fff5821ba4ef76612",
+      "order_attempts": 110,
+      "order_events": 330,
+      "order_history_sha256": "baf36bfc5fa2b3307f163227106e57eb0072d8a287d09d2c511186015e47113d",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 110
+    },
+    {
+      "label": "round-0-enabled-updates",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 130,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 334
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 334,
+      "catalog_journal_sha256": "7fc48e42feed397e3ef00a2fe771048884857be34ddce26698ebfbe3598ddcfe",
+      "order_attempts": 110,
+      "order_events": 330,
+      "order_history_sha256": "baf36bfc5fa2b3307f163227106e57eb0072d8a287d09d2c511186015e47113d",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 110
+    },
+    {
+      "label": "round-0-enabled-purchases",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 20,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 444
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 444,
+      "catalog_journal_sha256": "ebb7a6c970b1a9efca0420ae773320eb6d6c5fededebf8e5b6919f6178bd7ef5",
+      "order_attempts": 220,
+      "order_events": 660,
+      "order_history_sha256": "9e50628fd55c62b1b2e711bca7ef782a881091126fa1da979931bbe2ee74a2ff",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 220
+    },
+    {
+      "label": "round-1-enabled-start",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 130,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 445
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 445,
+      "catalog_journal_sha256": "f422c0868afb1f5275f4e109604cd44fced69e015e42ac4b8aec88cadcbad8b0",
+      "order_attempts": 220,
+      "order_events": 660,
+      "order_history_sha256": "9e50628fd55c62b1b2e711bca7ef782a881091126fa1da979931bbe2ee74a2ff",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 220
+    },
+    {
+      "label": "round-1-enabled-lookups",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 130,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 445
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 445,
+      "catalog_journal_sha256": "f422c0868afb1f5275f4e109604cd44fced69e015e42ac4b8aec88cadcbad8b0",
+      "order_attempts": 220,
+      "order_events": 660,
+      "order_history_sha256": "9e50628fd55c62b1b2e711bca7ef782a881091126fa1da979931bbe2ee74a2ff",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 220
+    },
+    {
+      "label": "round-1-enabled-updates",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 130,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 556
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 556,
+      "catalog_journal_sha256": "073436f88d32e6d0fc661630927107a6920709b741a4a188ed256ddb0f2de172",
+      "order_attempts": 220,
+      "order_events": 660,
+      "order_history_sha256": "9e50628fd55c62b1b2e711bca7ef782a881091126fa1da979931bbe2ee74a2ff",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 220
+    },
+    {
+      "label": "round-1-enabled-purchases",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 20,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 666
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 666,
+      "catalog_journal_sha256": "90bc7536893f1948e43d7c1ec5d11540413ead4e3d5e37bd74919ef7696340c6",
+      "order_attempts": 330,
+      "order_events": 990,
+      "order_history_sha256": "fae46107d44bda6d32cbbf53226ca7ace06cd19aeb5ee76ad0732d90e636b574",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 330
+    },
+    {
+      "label": "round-1-disabled-start",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 130,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 667
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 667,
+      "catalog_journal_sha256": "fa4a04fd1a057a405cb775841a695395863a98a22b3a8d5eede817fe54ec4e56",
+      "order_attempts": 330,
+      "order_events": 990,
+      "order_history_sha256": "fae46107d44bda6d32cbbf53226ca7ace06cd19aeb5ee76ad0732d90e636b574",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 330
+    },
+    {
+      "label": "round-1-disabled-lookups",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 130,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 667
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 667,
+      "catalog_journal_sha256": "fa4a04fd1a057a405cb775841a695395863a98a22b3a8d5eede817fe54ec4e56",
+      "order_attempts": 330,
+      "order_events": 990,
+      "order_history_sha256": "fae46107d44bda6d32cbbf53226ca7ace06cd19aeb5ee76ad0732d90e636b574",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 330
+    },
+    {
+      "label": "round-1-disabled-updates",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 130,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 778
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 778,
+      "catalog_journal_sha256": "8217bb0cca2a879b8c165482637d0143038cf316915b1e8f8d235fabc19a768b",
+      "order_attempts": 330,
+      "order_events": 990,
+      "order_history_sha256": "fae46107d44bda6d32cbbf53226ca7ace06cd19aeb5ee76ad0732d90e636b574",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 330
+    },
+    {
+      "label": "round-1-disabled-purchases",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 20,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 888
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 888,
+      "catalog_journal_sha256": "1e9d7f16a45a62f994ddbdc759fa7462877c79c5aa3aceee37a630dedbd85bfd",
+      "order_attempts": 440,
+      "order_events": 1320,
+      "order_history_sha256": "0c69b6be796544f81a667b0c587c34acb36ca9e2578715dc573f7634f0b557ff",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 440
+    },
+    {
+      "label": "round-2-disabled-start",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 130,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 889
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 889,
+      "catalog_journal_sha256": "e7c1865c5c3c07cd82b6f4d552f5eba0283ac1676c503e6366aac2b0c0d682a1",
+      "order_attempts": 440,
+      "order_events": 1320,
+      "order_history_sha256": "0c69b6be796544f81a667b0c587c34acb36ca9e2578715dc573f7634f0b557ff",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 440
+    },
+    {
+      "label": "round-2-disabled-lookups",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 130,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 889
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 889,
+      "catalog_journal_sha256": "e7c1865c5c3c07cd82b6f4d552f5eba0283ac1676c503e6366aac2b0c0d682a1",
+      "order_attempts": 440,
+      "order_events": 1320,
+      "order_history_sha256": "0c69b6be796544f81a667b0c587c34acb36ca9e2578715dc573f7634f0b557ff",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 440
+    },
+    {
+      "label": "round-2-disabled-updates",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 130,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 1000
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 1000,
+      "catalog_journal_sha256": "57d728c85aff657c672c69bcae32f58cde2cebc0b7133db91e3f1651bb797cad",
+      "order_attempts": 440,
+      "order_events": 1320,
+      "order_history_sha256": "0c69b6be796544f81a667b0c587c34acb36ca9e2578715dc573f7634f0b557ff",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 440
+    },
+    {
+      "label": "round-2-disabled-purchases",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 20,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 1110
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 1110,
+      "catalog_journal_sha256": "c9c45d2d44bb8ff1895357963354618d11b6aaef3047fc4c50557f236a5cedfe",
+      "order_attempts": 550,
+      "order_events": 1650,
+      "order_history_sha256": "d49db040125dfea321dea5d60d8c7ae08c9bc5b3c3a1becf7a8ff364ea0cae6f",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 550
+    },
+    {
+      "label": "round-2-enabled-start",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 130,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 1111
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 1111,
+      "catalog_journal_sha256": "7d952f7d727a1753b07ea988b86cf100e2980a1c750970f97a54190556fe4bdf",
+      "order_attempts": 550,
+      "order_events": 1650,
+      "order_history_sha256": "d49db040125dfea321dea5d60d8c7ae08c9bc5b3c3a1becf7a8ff364ea0cae6f",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 550
+    },
+    {
+      "label": "round-2-enabled-lookups",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 130,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 1111
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 1111,
+      "catalog_journal_sha256": "7d952f7d727a1753b07ea988b86cf100e2980a1c750970f97a54190556fe4bdf",
+      "order_attempts": 550,
+      "order_events": 1650,
+      "order_history_sha256": "d49db040125dfea321dea5d60d8c7ae08c9bc5b3c3a1becf7a8ff364ea0cae6f",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 550
+    },
+    {
+      "label": "round-2-enabled-updates",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 130,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 1222
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 1222,
+      "catalog_journal_sha256": "bb87927d48a7c2e0ca6db8b2651cb7cf54bb2d70c5ba0e44bebbfee5e3f75596",
+      "order_attempts": 550,
+      "order_events": 1650,
+      "order_history_sha256": "d49db040125dfea321dea5d60d8c7ae08c9bc5b3c3a1becf7a8ff364ea0cae6f",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 550
+    },
+    {
+      "label": "round-2-enabled-purchases",
+      "books": [
+        {
+          "id": 1,
+          "price_cents": 1250,
+          "quantity": 20,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems",
+          "version": 1332
+        },
+        {
+          "id": 2,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems",
+          "version": 0
+        },
+        {
+          "id": 3,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 4,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school",
+          "version": 0
+        },
+        {
+          "id": 5,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "How to finish Project 3 on time",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 6,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Why theory classes are so hard.",
+          "topic": "computer science",
+          "version": 0
+        },
+        {
+          "id": 7,
+          "price_cents": 1000,
+          "quantity": 10,
+          "title": "Spring in the Pioneer Valley",
+          "topic": "regional interest",
+          "version": 0
+        }
+      ],
+      "catalog_operations": 1332,
+      "catalog_journal_sha256": "76e756253f7771b24020ef3bde5ee76fc0cccf8c9769b301bcb61fb11eacc9e7",
+      "order_attempts": 660,
+      "order_events": 1980,
+      "order_history_sha256": "a3abd73cd0e3ac16a37ddf043692af7aec63c3964f436838255ea45f47f4a014",
+      "readiness": [
+        {
+          "incarnation": "ee327945daa14dc0bd3879e92a246b54",
+          "ready": true
+        },
+        {
+          "incarnation": "3281903857b047cf938a2cb9eb9b0eb0",
+          "ready": true
+        }
+      ],
+      "verified_benchmark_purchases": 660
+    }
+  ],
+  "purchase_ids": [
+    "c65696a3a7814ede80894f738934e2cb",
+    "34031faa4cef494d8465d685f511e5bf",
+    "5ab919cb1f0442c2bae777547034a30a",
+    "30a80e22b61c4a95988dad5adddde485",
+    "868bbb654bfc480e97d6ed40d7a42824",
+    "a70ac856fea64f2eb844f1b4cb351de1",
+    "6a674ac052a4420a83c14f1757ce2b35",
+    "017b3552a1ff478faa5a6aea08f0c04a",
+    "826ce163856a4f4cb91419870f3c9178",
+    "64b2e303c41b42ddbe4223ecee275de6",
+    "058fbcab34df44939e995c2ce0dbdb3c",
+    "04afccff44a844868368ad289df083c1",
+    "485c372ac93646028f3063a5f45bf720",
+    "5f858a3483d94db78ed5c4eceae92b0c",
+    "76020480caab4833b51ab5e345af6f6f",
+    "a6b81cef9e26404599040170a0762a04",
+    "77bf6127f6b94e449eb0f84f440330f6",
+    "587b823d9afa4e9dbb231bc7a124a276",
+    "5ab0b2383989493fbc29f84520298fb9",
+    "77c95575bee74caaa7f52dce0a64da10",
+    "782a81205e194140ab56d130a36f4de4",
+    "bfdf477db03a42018e943670078b74ff",
+    "5edf546732fa4a2484c3ced366ad1dba",
+    "a08eead065164d98a91a50ccb8b33865",
+    "c7c3e48959aa4a68b34f67a47890307e",
+    "7da539aa43c945b1a413d215434e8477",
+    "b62fb879934c4cc7bdf97bc451b5f7f1",
+    "074e06bfa5d84159a091c81a91352706",
+    "745d5b1634b14180afc3bd97463aca0b",
+    "6d7e474315a944f6884ad4c767c2a7a6",
+    "a97e55fd191a423dbdb96c4b9bb37ba5",
+    "a1a442565294497a8856a7dd4bd2a932",
+    "57d7a8b140de47c5b769ee8c2184a94b",
+    "5a89e91d86cf41f9bd436d27a3841f63",
+    "b295982a9abb49f884ee6dcc68b7f911",
+    "46e9af30fdb1425b8e990b0ff0ad3cd1",
+    "9630756c589d414fb7f4385d869cc7ee",
+    "30758d3992f449d2b9bb3f3d9a5dfa86",
+    "bdb361183f924367b1c304333bb0f177",
+    "504f5423057c419288931439e140ccb7",
+    "a9d6bb9a276743e980f2ae8db06c6286",
+    "449ee0515c13490bba08638b45edab4d",
+    "bb22b100ebf44bb8bede5e08bcafff61",
+    "1a603dc1118c4ea38f09c5908b560558",
+    "29b990b59b2f4b8da92dcca48afd8622",
+    "f49e2f9482574d408aee334146f0025a",
+    "15ea8c6e7819476cafad9f119b9e19b6",
+    "ec5144dfe65c47edbca9c9cc80d1dc99",
+    "5c16ad0a498d4063831754cbc220ce72",
+    "8713b23208304ec5be3c63a632c1c50c",
+    "fe78ea69162a40dd85aeed7439519844",
+    "af9e5f464eba444294b2d945ed46572c",
+    "a26712353d4c4a2e8f2510bffcf93edd",
+    "96abcbaef5c54a29a2c156054ff3b454",
+    "635200a007ea4b56ba2309878bf32786",
+    "55f5189f81544e2ab44534a07f41cae2",
+    "6b7c23969c5b4f4180ee3a06a8116d87",
+    "c81a5f82a2ed474fadf6cb9a9b9f2d25",
+    "43f3601947d042f09f99970284249266",
+    "cc82e6a414d549fcb187ce01ed19f667",
+    "aabbed4aba5a4715b1985158937b507f",
+    "311d157cb1e644cdae7e3e081febf698",
+    "0d02160e0405447b83136ac0c6122e1e",
+    "e6c8bab08dc842ccb1a26bc961c27c2b",
+    "3da2276b68d642acb9e533120dcfc4cc",
+    "32194cf7264246988c56f43f6a3aabd7",
+    "e6e15ca708df42dfb4a2482a08046871",
+    "d24e31b211634b388a07729f0893996f",
+    "a55854a7aa804e38b680724a0ebbd8c1",
+    "2262fd1e21ee4d518811bd2afe1c4962",
+    "37db682a01d04e1e97597c412bd5a7d1",
+    "4517d2c2b99a493d978660624f7d48b9",
+    "f1b1f87185e3480883d049ef0a04bc77",
+    "dc055369d116423cba02ed065f017e70",
+    "aa37b901c4c149558422776bc322d8a9",
+    "9679f693131a4429af608965cef77ccd",
+    "f234e4dc5095415692f832c4831b6d0f",
+    "b26aefff3c874a9fabcf47c4a6129cad",
+    "bd716a374cca4c14b36c44f9a15d958e",
+    "efb1234d9f90478c82e3f028e3830f59",
+    "d08e7a068e874b71b3737dcaaa1a9dfb",
+    "728b37a8771e4db5a3f40ac1601dc342",
+    "d0ba23233b3847cf98f9f5685a4c747b",
+    "5522fec4de584c34a16eb9d418b61cd6",
+    "5f8460e139cd475b86f9be666a7c42dd",
+    "a450252d5b124ed78a7617dc696600af",
+    "29d67ea2f86b4f23b1f67fbd993251ea",
+    "e19cde69ccd54f108585e9a11cf0e53a",
+    "51e7d463adbc4f458899c4cf0af31d0e",
+    "b7bc2aca5a6545b4aa7392fb67b80eff",
+    "7a7151c60471472db2eb01db4ba6f7d4",
+    "1f6ca2d4319340d5a9967445a2639f06",
+    "91b3e9df68c44bc5bbeeaf79a1eccfd0",
+    "f7a0e31f9c3b4c20b9a42804c6ff247b",
+    "af4029a44fb2405fa974ffb3c02f64d8",
+    "267bcb5d76ad400e8a2cd28ba6de9094",
+    "3f1d297c3d40485592a0c4fe4b5e0cc9",
+    "0a209162307f45af8d8ea84e532772ea",
+    "18eb0f2a5ca3456b93cd60b9abf911ad",
+    "575f38b05be04e7992c8405915a5301e",
+    "fb4426f3edf94c78b367ee36394eb603",
+    "6b9e0bcb85aa46beac0070cac5f336d3",
+    "63c5bbbdf8c44908ab277a92a37577e2",
+    "b7e825dfc44e43479327b56339b5a56b",
+    "6d907d1d7e1741719e700da99b804839",
+    "6877e96e41f54249a77b7c4a5ce2f97c",
+    "79e2dc64ecd74b5fa6c217ee19e21e8c",
+    "c46aa162f40e42eb9c24b19bcac69781",
+    "9c3623f5ae204fc595a4c386fa9de245",
+    "9f53f6062fc649bfaa06c6158ba01ee3",
+    "dd3f138769864f36b25cc7b1f893e5aa",
+    "e7bbf0a8754940068489adfe3233a0c0",
+    "889a229fa9df421286569eb43cd43192",
+    "89dc70b2b2e843299fb938e57e629dea",
+    "99485b97a29a45c0b530a294c330358d",
+    "1f9f5b1aefb84fd2836eed9655ca3c81",
+    "f9632579f68f40d9a91eb17ca0ddad62",
+    "039b006a69d649c39a3d78be95284c58",
+    "916fa0d577ad4cd5b66512c060ca8bf9",
+    "996679f045c445ae80b9de2f17e05f59",
+    "3bcc4462ff2f43f1bd36672f774d6940",
+    "eb15b9db058648479c17e348bf47e711",
+    "ed250f39a8624a31a89da75bc7cc3491",
+    "1f1a16f11f6546df8e64a08f3517d32f",
+    "02b19f5d430b46a589fc72eee4d13e79",
+    "59916b41769a4a9d86a81629658458de",
+    "e9a2ee8a754843bc96b8349300f38dae",
+    "11fa200d64fb430c93d177c40950806f",
+    "41aabb6a3728431b902e70a09f316dbe",
+    "8ac4d81ecef94280b63e4549aeb0e2c7",
+    "9207ef0c19ac45daba342d5d74330015",
+    "218586d88ba14afc819227bdaec8a54a",
+    "5c55085fb7434065b178e5ceb7e11da8",
+    "67e2ab6e30524d58a882a6d0341bb0ed",
+    "bd596823442647c3988c425b271e8fba",
+    "ba9b3492f96644efac6f2bc364c5fcf6",
+    "fe6ec02626a84804be2d897e61cfd8e6",
+    "1fcbc4b5a08344639f6ddf1c84fa8bd5",
+    "ddf926f59f3c49cca7bf7f742a5076b8",
+    "78d10aa147fe474da1c5ae84ce072952",
+    "89efff9debeb4f2087516c74e9d17019",
+    "8d2d87a1db0f4ba58da159da1b3dc649",
+    "da03db2e4c2546ac8de2f321929bb8ce",
+    "f7a179ac632c4b7681bbe7e01c3291de",
+    "24614fbfdb234675bcef377d2b805861",
+    "cf945d03e0d74c6ba3f366eb72f25610",
+    "8b2f4d51505c4645952edf5d9c2be391",
+    "910995425cda4bd7b7634361f0a81471",
+    "6f85d2d1d99e4375b808233f5d6f4219",
+    "7e0ea2e7c983411db9916b5750b6b540",
+    "cbd6e5976a6c4a3db1c660d0468f2d18",
+    "2d72165727244acb97fe8625af06c87c",
+    "c31957fa13c74ba187c2b50e55cab70f",
+    "78d83404053e4502815fc684be27f475",
+    "e8bbe1182fb747dab5b6c0d13ba42a7b",
+    "1e71fd18d9a8464bb831ec31ff5a32d9",
+    "b414eb8c6725467e893b03dc46696d8b",
+    "773828334b9f42498a82d6830e2e471a",
+    "65014c45aeff4baca74e9e7dacdf7336",
+    "0b12798c31934101a99eaa57db100041",
+    "7b2be625dce343dcacf49b8b910d7b21",
+    "a815ae2aa13044ddaf8f81e366c7d410",
+    "a8ca0bf4efde4696a848415f7977a601",
+    "0e9292fe1a5b46ce952dfdb756e6749b",
+    "e36468624ef74a95930780ef077cce6b",
+    "882abc9b976c4166a11efc30c7998066",
+    "7cfd60dd80484543b18a3b05d31c7f6c",
+    "c58b3f13685445ee86a73c6d58d5071d",
+    "03e1f0e552e24d35810e7788f0e32562",
+    "f093b5bfa2a546bd9afc7b81942436a3",
+    "6bae4c50ae4a4284946578c919e86a95",
+    "9d5c02f68dd14b53b37aa5d26b08fc52",
+    "2e5a0dc05da94a91853002c4b6cb989e",
+    "11f480f4bfa6438c823b25bca73be4ff",
+    "18deb594caf246699771b439002a4da6",
+    "acc4499423ba4b078f479880c3c96472",
+    "610cee550b2f4b3180f816596ed81502",
+    "0e824785f1944febbef9df80df765933",
+    "f6d503bee9bc473c854cffde0f823c12",
+    "62734e406e3a4f0894ba4ce992e5db6e",
+    "f4bf76f52f704f41adc47f13bfd2446d",
+    "30a334800fd549c29893ab2072541396",
+    "a021c09ee1aa4fecb41d358031288044",
+    "f74e88ac477c4658a3084ab68e6fd221",
+    "a04ef5efc7104ac4beaef6dccbf8ee2b",
+    "0e5bf45715c84cb093b29bc2bc05cb0d",
+    "ef03e94e39114aa585da90103932d185",
+    "756789f0ec07432a88000a1d686bc78c",
+    "ca4feb28111548caa51afbdaf07fd042",
+    "33655cb75933409ab32f34d4db247ee2",
+    "3958d5e104bd4509a5d2fbeb9cb18822",
+    "f50345e07dc54097ac72922b09e69b16",
+    "8964c42718f14d83b2f2e7bd356f72d7",
+    "25b1a2e92c68459cb841bd3c08deaf3f",
+    "0cd43a897e6543cb8b6a47e8cdc47b10",
+    "addb222df862414fb0ef8ec0f3f04eda",
+    "c94e333d13f949079ee8a2578a7bb488",
+    "1ea7eb0991aa4bc092c5d7175f7a8127",
+    "d0497fe605014792a421d235410342e3",
+    "045457fb900345b0ad5713cbed25ad0c",
+    "29f1e6c3890c48d4bd4fc0344df5ec78",
+    "321dab907ec44f868bed5696c4ffecf0",
+    "6506c22efc434d8e815e154b4ecfb722",
+    "b384f390b84e4082991276d9c8514b2d",
+    "e7a11b86981b4de99d657b5c9d37a55f",
+    "f86af116b17b4e8aa8db39dd93206fff",
+    "304caed267554bb0b791e0bbdf1106a3",
+    "eaef97909a384f80a08511119efeeda9",
+    "97be557701ea495b9804780643dea5f1",
+    "91c339a6f44f44b58e0da8247d9fea50",
+    "b5f44b7eee2c43859ed1a1946859d70a",
+    "8320294be69b4477ba5a821297b0abc0",
+    "4d7554c99f884788a318614ed3977c59",
+    "c3e6cb49c0c44af98ea2d94fe81ae8e2",
+    "7ea1806ca5fc4c358a4a123e8452a3a5",
+    "d845565e9872450c8e4835e6f3f5baab",
+    "84dc77beebe04bf48926b9ef872d9faf",
+    "2b51b4149f564fd38454bb1cfd84ef3f",
+    "7ef36153d8ad43d5a23eb4ff10d9297d",
+    "66c86fa51ed249b1aa8984197e0b3f3f",
+    "8266d575ecc3489c9a2e7bcf95960e68",
+    "36eb8f9f6b3f47fcba29110e04898938",
+    "2aa8d47624ed4b71b593ced8bcf6cbac",
+    "7f9d069fef80442f821c270f74364df4",
+    "fc201985508b4376976bebee7f4944ee",
+    "3ffa93e8740f474782b2bb2052e654b1",
+    "4edf9b942eb94ed78342998c54ec99ac",
+    "acdf9606a1a94f76afe7c9f0ef020606",
+    "40d484489c1b4781a79bad670a8f8b32",
+    "7d905afe78b7422a96f030168bb30d6a",
+    "8dd0af86416b410da272bb380211d9da",
+    "1f0cdfe005e143939b72b9b1d23750eb",
+    "8cf016c76bc94cb0b36ad1bd0b7f4318",
+    "f74fa33c50b34b42b8fd8c21173c312f",
+    "7b707bcc23644fa386f28669b0e80ca1",
+    "184443f4985146e588a9f80abd4ab3f1",
+    "799d81f52aff41fb8121029b8132a15f",
+    "a3c1daea525d4d89975e3fa4b3ede933",
+    "4bd493a414a3421080c280b26a6dfe16",
+    "6bbd90a061a34974a8b813fd9ed1bd1d",
+    "f6bfdbc60f124417a9bce01b83f90c70",
+    "c5805af5d31e4a0a8ac6ff22569477cf",
+    "a1fe670dfc294d05851678ac4023be2e",
+    "98ca89c3a5774336a85cd97653b8ebd8",
+    "3cdedf160e8e4a46be23a79d87152387",
+    "68d05de6e13e42d79917c287e6cd2bbe",
+    "fac4e00b43d249d58db2e4a4a2b7838a",
+    "eee155f58428409ca43f58622654284a",
+    "58cad177893a4e8083b577076b4bb98a",
+    "2a34b8b674414e1c8572c2700d063e98",
+    "713a1b335ea24a3983e1dd079b45c5da",
+    "60667d1cffae4050b02c18f7e6cb5321",
+    "928cb301321c4ab7bcfb0f2deead87e0",
+    "c31925d566224d5e8dc6b6b32ca93db2",
+    "42864f9501a245b7b4af310e401d02b7",
+    "15819331b3db4d89816ddca9f54438ed",
+    "fb5b076dabad4ce3a457adcbe10bec0a",
+    "4ff30f88b9604527810276566633b74e",
+    "ae5fc4c90ed74bdcba309cb93f03b7e7",
+    "b05a6c48f9604ff8b1ed77b4cd23f896",
+    "c51e92bee98d48b78c8511df8489fcf3",
+    "7ccb05bf23e34b17931a8cbe92b2108f",
+    "fcddcbebc04d427ca5b0c44d8e9057b2",
+    "4a0edb7c77ad454fb36352ab270f755f",
+    "d421f50da58f42948530bb3222614316",
+    "497a3370909e4f46b7e7173ae25632e4",
+    "56eb2dc650194250bc6f7a2b61e5af39",
+    "3aa619e93da94a43b1d981f1b374f8a7",
+    "834d58911db54a0fa5c9c0eb69c1eb80",
+    "2466ece918414c81afc8df7e8405e602",
+    "102800d2fece45e3a3a8d2e4e0d4f884",
+    "716b87623b234b5c93c4f4277a28b4ca",
+    "aa185dd0ec2f45f3b17125806bff2e87",
+    "f0e6e28098834b26af49033b6b001a95",
+    "23706eec957b4bb98e99d393b4a689d3",
+    "eac8905b806d46e79f6f968a721b6972",
+    "e73f0fe455fd49df8ebaff065a1917ac",
+    "b735366a98e642d6b1f3c0038fd55a48",
+    "83ef6ecfa1ae4d369acc1ce914d80538",
+    "6848505820b44e269b7d8f2e3b081b61",
+    "3a53e3563ece4ea399a33972660b6e7d",
+    "e6ea81a63dd74403b34100f626adad9d",
+    "d9d4baa231c440f286ef57903606ca7a",
+    "25cf976ac9844f16941c85e5db9b91f4",
+    "08dcb45206244f0188a041906252d00b",
+    "820784755caa481ba5de9523dcc6057d",
+    "5e6966f630f54b6cab8a5e81fec4996a",
+    "07cb7f500d4a408aabecfa22d476a356",
+    "e97215a00e0b4d4c91d303680daf5e99",
+    "4c725905853242b69c34a504217e7de7",
+    "6f44cd10cc554e16870cb96aac93fb8a",
+    "cdf8e89a8398415584c3173a1c056dee",
+    "7641d9cf6e744e3893627764276d162d",
+    "56f55d33e256441e948bca72a6a8f64e",
+    "d912a63ef9ce48e0a03f054a1025b175",
+    "fe05faa18886435699fa1cd8707500a0",
+    "922260ced43d42c8b246892a4e5e6731",
+    "3124318bb9d44585bb9af0608ea86d57",
+    "013507c2fc3a4920ab80cee1eaac187b",
+    "0612e6cce68743a789a2b89b32836ef3",
+    "d93f8d1e5671491abd4047e9d28d85f4",
+    "6ebad7ed7fc845fe9c0b8b245421f4e7",
+    "e03cbad1873f42af832a7968ca5efe4b",
+    "01cb850e87f84ace9b47f72678f48f76",
+    "20fbcab4fc354291a7e7eeba0030f308",
+    "76e98e38e6ae4a009849061b002735fd",
+    "31ce291bb454471395f6cab25898677d",
+    "3fa433ce68b64ad5b11c33843e1678f7",
+    "482b89423cc047b3a5503bd84d12fe19",
+    "2e966fc8fb164754973f6a06ab4a4194",
+    "238843f5452942e2803104aed9146ffe",
+    "29f76cef08964560be88f80ffa40feb7",
+    "f2af551371b64b8ab5aa3faf6c7c80fa",
+    "1eb006d9a6ed455fa0ef38bd001c892a",
+    "c4e271e49c6046c7973771efe7b44809",
+    "d97d24b12a7e4994b2a7c797b5ddc99e",
+    "8627568530004461a86773a06175125f",
+    "fd848cdb48574e569998bae1271ce9b2",
+    "569a4bc5493f489993409e61362897a1",
+    "c0038a1acdaa43098d1727e3b5cbf6c2",
+    "fcd31148b53f4da19a5a9edd11c7361d",
+    "1a7aa533887d4ae7a110f9f2cb2a73eb",
+    "ba8257b13d98432c8e4cda7393ee3da8",
+    "d622e8eb815942fca93b8a08ecb988ee",
+    "d154ccb37eb5479e9c28b887fa521814",
+    "48689a7e365649c39f09db83a1f8dc47",
+    "a597332e3a724fc697da206622c147f9",
+    "d2f5109beaca4c57ab2ca25f84015247",
+    "23f3314d338b4f82904903621c0de8b3",
+    "791c74c6043b4e779c2115849461df4c",
+    "cbcda241ddad4ef5ba1e4b62a525c0b7",
+    "e4e427cd763a46a3b1a6f6c74159eddc",
+    "5d4606746ea94592a4722c4e685d0ba4",
+    "bd20a9cf37364415aeb64844d6deb6be",
+    "f37d8e262beb42f29aa87d828507065d",
+    "9afc0c0cff724c99a3abe93edf2ff43f",
+    "5ffcdcb5656f442caca2f678ea859f5a",
+    "543a255bc77e44d18f8ef5a636cadda4",
+    "05c8c3401c4c46ee8c0ade2fb43ab499",
+    "a0871631687944dd98999bfcb2838cd9",
+    "e1adcc56ac454d4cb572e8f3b7fb765b",
+    "840693e43769430aa732c0e98e26d720",
+    "6605d8fd8fc349c2b483bb07ae68a1e4",
+    "416fa4951e074541a99c7f26fab04ccb",
+    "6925a72ecea14bcc95cdeb7a7952cb53",
+    "a704d9498e954cd190670669364da59b",
+    "914291b4380848b2bc0ac1bb5c9bcdcb",
+    "5918aa58dc774b04bec1588489ce57df",
+    "81c1ba86aeb743be8b62258010f814e9",
+    "41ed652a6bcb4487a7f3950e82c19cbf",
+    "001e7bc89ec64c26b5cc0024e2717724",
+    "1d3714ac451a4ccab18039c6e01fd95a",
+    "efbedf8fe31e4de99520c8197b4f7eba",
+    "87a226db453a48ae853bc0945a9c8474",
+    "f27a8d3db01147f1807d67f8cb9f6fa1",
+    "73e4d091a031429dad98e32f6704e546",
+    "bad30982a2044c79bcf8eb6ea7290add",
+    "1cd856ce6a0840589112e3be25096f80",
+    "7f9e7d371d6e4a0b84686c4103686488",
+    "bba9e61e22b44d03a9fdd61486e9550d",
+    "6f9eb3fbc02540439f3a04b68dd27bdd",
+    "13cb31526cb44fd0a83ac121ce7551d3",
+    "79dc00eba913446a918b4ec3d145149a",
+    "5d56a742d8cd47368ec448375c14249a",
+    "6f3ab404ce7a4e069c8116645177be39",
+    "dd279fe1b6ba407e8796ce28c32ede24",
+    "1bcb6401edd84b1f9b3453a062069d59",
+    "e2ddc11f9405475fb9f2571fc9e93e96",
+    "80c9e17c9d3a4c1faeea155910184bdc",
+    "0e83b113c72d449b8c815034324cd0cd",
+    "27be7e325d254297ac0b53a9fa544ae5",
+    "71acbac9aa234ee7aafd3625e4276752",
+    "b2d95e6f80b146cf9cbd2dd2b8f7cddd",
+    "ecd9f0d8648f467aafeb984fae842705",
+    "c1b30ff1dec74f949f65c0b810fd9e9c",
+    "a0ebde33705545b5984619608461c09b",
+    "73cd80932239454b8876d9f7306b1908",
+    "466438284d8946539a9c2fa38339f66a",
+    "b57a49cc0eb0484d81f6d9e4168997f8",
+    "6211b57999604a9c9878b5ca81754be4",
+    "e7b33a621f3f4963aa80c8b633c23928",
+    "8421ea0007164161a1494d6da74421d2",
+    "c81cbc46218a40ffbaa0c99e25b8a156",
+    "9b4dbc0ec6f94b158cb76d2af201a1b1",
+    "8c02d2ad1ffc4569b4cc4af4ed622e3d",
+    "c3f87a53e3bf40c9b5eb617ff5b2c22f",
+    "8512d9fe871646c683bb208db504f74f",
+    "c43b269a73b2499c91e16ecf14438ec3",
+    "b02eb56503c648f9a2d9c0133bebc2ca",
+    "37c53dea86284e10b330a22aa1e9d70e",
+    "c5cf7445cc764f35836f08c0e7e21e80",
+    "ba8ba07666e94a06b38d503ab7bd911e",
+    "c2ea5854f69a49daac46a6ee36a43510",
+    "b5d7e593a97a4ff293288ca942404ef7",
+    "ea67086243674d71bb15f29cbc40ddf9",
+    "037f8b27cbb94c928b6834ae9800ba9a",
+    "e48e702b1cd4411ba2b0e8f6c09b379a",
+    "73d590a0296544dc82598249f937fa0e",
+    "32e5f3cef5024644a7e1fd31585893ce",
+    "75c680d6934440fca3c8105ab6636a88",
+    "4d4ce764bfe34ddf94ddce4dd4502dcb",
+    "7d9135f11718493c9eef951f4af3e67d",
+    "94d00b9a277349ecbae97043e33ae49b",
+    "253443ed3533435a83def76b209326e5",
+    "adbddd065a824e3aaf7c6dfac477c77f",
+    "792e0e95e93a40db8d600f7c0c4f6363",
+    "fa75209ab0864425bd2bb78625688877",
+    "8dd22441ace54383b6b7dd4ae1a327e8",
+    "4392f6bf9fc945729c3be40c0d93056e",
+    "765160a7f4134474b01f7826d8d4cede",
+    "9e0c4f1aadf946bfa894873b58442db5",
+    "79cdf28634ec462683414401e17aeb39",
+    "14499ad16d6d4a1182296029f1a4f9b4",
+    "f42cc54bd502423db1ba3ae5d04bf771",
+    "b649979aad034432ba811511fd91df57",
+    "3a1f1a421b404a3fb740693cc2399cdc",
+    "d6fb0695ea82457bb7d25e45edef5891",
+    "2254c31c8fe040e88b2cecd3036e5443",
+    "c2248d4c2c164ce1829b84ed95bc0cf4",
+    "dbab9a13e9134138bb77e53278b7e51a",
+    "8609be1fe0fb4537b3f2215fb5adcd99",
+    "873d1a3ef22548d396431ef03e8eb011",
+    "f027e342b45d4c1c8d7c3dd147ae0bd5",
+    "b6f6d1d157d241478117dd02ec6b805a",
+    "37464cc5259f4463960ae5d31c1e3c37",
+    "b5f30ea3d8fc4a2f97a13c73577371b3",
+    "38f128cbf9f842b7afc9547ee9535db1",
+    "7699b56c4f4142198782b3d3fff87947",
+    "1d1f8ad1cc034446811cf1118d361a31",
+    "5be4696588e442729aa9cf975e154dea",
+    "2faf4620e81e486db84d1c414d9a17eb",
+    "ece68fc764454830a0e27af4f691251f",
+    "8be0e6d582984a3ab13ac3d651319c4c",
+    "e270a35d771249728a3cee5e5b9e6a03",
+    "e52c5fdd85024927aed2943be26361b6",
+    "9ca7825e5c4744b9982ac3957ccd4b0a",
+    "aa8b676fc0594f6b8071f849d606e31c",
+    "dea0de84bc0146ccb997ebd6079ec20d",
+    "993b70ecbcd642f8a2aacb2fb1842b03",
+    "0a2cdbf5080942378e6d0f9781f27661",
+    "39e6d80367834364b02bd9eece7c1a90",
+    "50e41f5bcc8f44328d2e4ed9ff135ede",
+    "1bad60a44df6425d8cd7a83eca55ab1c",
+    "36b2a2ae3dff44ff9ed3dfb1afca7908",
+    "e82c8356cdf34e56992eab4dd8f71ea9",
+    "cd676d58f80f418e828fcca6ac9a589d",
+    "e286c110ce6a461395c6cf358116564b",
+    "070bd3e25b1e4129abafa60178b20ac8",
+    "294d377c68b1435b9d8aa92f281ff228",
+    "205fa120c01f46038b8de5f3f05a251b",
+    "b203b4920d2b4443825d1c1d9beff51b",
+    "fe7096163b44446fa8de4899b4029a4f",
+    "a18479414fe7418e993985c6621367cc",
+    "f11c8d67394a43a182028d13527782d8",
+    "1c6a1ea3c74c4f15b5503ef0463a935c",
+    "e519909e2ea74890a67c9ac4fe2600e0",
+    "d1094e51e91b408ea25abed41a94f639",
+    "b7cb4bf4900849808d1a2865b97fcc62",
+    "6ebc3d6df79942388b0f9fc679ac83ac",
+    "3f09e837f44b44208b149182cb03542a",
+    "3d758697c8424d91b85f43f10de9612b",
+    "9108855805364f7babc8d33722614fd6",
+    "660d88c4babc4f7bbf812dfc7442d5d1",
+    "61db37fdf02f456f8a09620f22d16422",
+    "a262d2e36f7c45679f918e2d4d1cca56",
+    "fa02a90c67324a75942c5eaafab80a5a",
+    "36d21a21d4074e5e85e6b35fa395c27a",
+    "8e9069dbe8904e3e8b15d16a2f19340e",
+    "af0567979b3c4118974ef38a22996ae3",
+    "bab7b149dfe54a8488d3cad0e6c229ba",
+    "c142cd4b772d4388b09f2c09f6c6858b",
+    "a60e5947949c4afa8e172620b8052511",
+    "9ecd11a0769e4b78bf8b40b7136f706b",
+    "09f2753332f8410195c9fc758f319158",
+    "236b0b30b7254d8fb885c8c12df401b9",
+    "ef396c76954f48eb92bb5b44ab671165",
+    "0de41e07c8194e16a20350b2c9d8a744",
+    "899c29b3a3aa493db0f381f0133815c6",
+    "56f3957460e749ebac8ac4732ed01360",
+    "25580aa9d9ad4fe7973f4e99081d500e",
+    "c46515fbb6314d419abab7b6f57da2d7",
+    "7f17b920bfa44c478ccb2a24281b9d30",
+    "53f1b030185849df9a53e9e67e9eac91",
+    "059d03c7a7f94d15b87dcbea669865fd",
+    "47e1b1bc66d540a18e6bf01d33c4a936",
+    "f38e20469a33406796c4906a48a825f2",
+    "4e1904a574df4d4ea49116d6ad3fd154",
+    "c3028afe22f54bca840521c6dae145c6",
+    "6984acac3e8a457297151d31dd6c59f9",
+    "8d3e435f3f7244efa62f839e2b421ddd",
+    "d59e2ec208554b03a1e72be507d509f3",
+    "16f2224f21a048a8b5ec613221251ab0",
+    "0b62ea19eaf64c2eaa972346657eba17",
+    "5148a6e8a1ea4d6c825ad1f29ab40e73",
+    "07ed2f2ea01d40d8b3c70970b74bc894",
+    "2b711a9f5a2d443282625595e0a09755",
+    "a7166d9f21d54f81947bb8f74a2c7eb7",
+    "11c08eed5daa4cc6975b52ec906158ee",
+    "885344a40f7843d7ab6624da005041a4",
+    "04337bd5273b44e88a3b4b2db877cdb9",
+    "cb6b3317e97d409cbaab06788c6863b6",
+    "5a7ad7eef68c431facaa92098eb16f80",
+    "012b54c4d4914a30a513581af90c1f43",
+    "df3ed84db27d4f4c80ddd38de551529d",
+    "2a8147ecea3a4148a8f9b4a2db57f36a",
+    "7ca7b35cb84e4554bc9844b4860594c1",
+    "2dce9a659c9e4e15a6fdfc97189ec895",
+    "8dd252b112784514982f2f8585609e8c",
+    "e9a30562fe2d4a40b632257c5aabf840",
+    "a71112aa35334ddaa261d864175c460e",
+    "b821fe88f4ee4840981c4c34972de5c0",
+    "1e6b8e56fb4341f78dc6de060e65c2db",
+    "3a451788f5244d66acdc757f6d099dea",
+    "873a8864c9e047b58ba63c1c49ff4743",
+    "8bc6fce631b446ecb77b2f39a9839731",
+    "3284606e533f451ab62e85b9508a3bf7",
+    "d69447e17e85445ba2c96aae6d4ce964",
+    "0ffbe22f226e47dd82e81d674f67dd74",
+    "b72e24f2c0b54d1e9aa2b6d65c8e26be",
+    "8af37c3be55943cf892303c96293c919",
+    "b089069c04854418b8f54a0f72cf24b3",
+    "fbfdf6f66e694a60aded8c63863de086",
+    "88b4643bd9cc49debe05e5781904ac2d",
+    "ae447ba71549444688c13f8dd78b5ecb",
+    "3deae8c65855454ab6fcad55dbc37b40",
+    "47be0f15a88d4b9590c286a79cfca39b",
+    "cec454c25b0e4464abc88eadcca2a4ee",
+    "752eacb862684f06a03aef26d3703588",
+    "ccf0fc27bc3a4bd49f758c2eb9ee2011",
+    "b111c78b0af14a1b9a04e36209c49af9",
+    "308d7e21777e4dc7b509d004985084b6",
+    "75b8baf6c05e4304beb3c5dd9554e8ee",
+    "91362b9057ea4ff08c10ea1921f38686",
+    "2ac190fe62ca498396342832b13e5e8c",
+    "b9279136ebdd470b93acc435747190ea",
+    "ae9bbac1b5e348e19f88f988bd265253",
+    "a5d5791515ac4c68996ef4647c71409e",
+    "ec242a661b85461ca7c01f7d49681e83",
+    "8ede944422ac4c48bc8563be37c1d174",
+    "6646d35984b84700b8f5e1103bcb0b44",
+    "40b610b0cc6e43a880b35a15373f48ec",
+    "f12f1842585a4a28bbfee9e76d7c4d01",
+    "350c52c9a54f4287be757502c52706fc",
+    "b6cd182ecab7454fa4544f692912d727",
+    "294d5f93ceb3414c83be8916458080fe",
+    "d361b10c6be84cbc9b4277571702230e",
+    "df10dfcc95274ed0be18775a26c97ac5",
+    "7ab2b95641cb4a5592ab77fd7c3bef95",
+    "750d142ce2d146ecba531f8e61177278",
+    "0d726872e2de49e88dbd198d7f0f3e0f",
+    "b1da29734512448a94602e70ae3714f7",
+    "49a18a64872744aa980fcd8f5ff9d67e",
+    "76e755d4a4ce40d5affc8d5e1d8fbce4",
+    "2e757d8c7faf45d49a6582c49e178b2f",
+    "a3d919db2c984023a803f225c1e6394d",
+    "63fa195995ca466f9d8a87d6de81999f",
+    "cdb2e1b9c1744eedab4fa94545cae575",
+    "d4f48def71204b4c9c273972082e2978",
+    "cc5a599d80254ed2a88bedc72df68eaf",
+    "8e7f3e6600a248308038ea1918e96394",
+    "1299c92a2c5a489c966c1458fef88483",
+    "20c5d3d6a8334e8d971671a2ddfbf5b4",
+    "b1c73711b62240638bb4d8797186958c",
+    "1c26a6bc102f49f68ef7d13cd8024c27",
+    "d3ccdb07897142f187c678aac29e2aa2",
+    "6c49a1e610a945c598a8557a108fdf21",
+    "cd202305f37545fc89eccc11377af19d",
+    "68560e5f66724cfbb6ef539587a22980",
+    "fd491150c22344d089488b246ca3d7d9",
+    "eba9180e51e74d79b8217bb1fbf8d5c5",
+    "de1cddc4fa0e4c8dbc184f4aa736f0dd",
+    "c752ae031b1b4413a183a16e8f8e26bc",
+    "7b7a0b038ec04145a5805572b872ca5e",
+    "0764a8053ec849eaad43280e7c05fd33",
+    "982e9f7c53b84e36bb02eee42e57789e",
+    "c7c49780f2e049a797be2b3c3fc9e284",
+    "4ae02f84bf4c4e83a5390a53cfd7ced9",
+    "b6db5e8e8c504627a2f0c13fd2fb2ec5",
+    "edfc5f768a1c455687f54c51fb3486a5",
+    "67fd25d8d18744159aafb8487baa249d",
+    "2fb40487a9fa4caeb61f0b95a2519b92",
+    "1cb068f14fbe454a9fce6b76bae3c404",
+    "a1612ddada1946c4ae72aa8c64b06710",
+    "43c95517449d4e549f639a646a28a7e5",
+    "d4aa9c50186f434f87ef4bf50476190e",
+    "6a634e7e634e4e9880a8f1626062b5ab",
+    "4482c220daf8461fab8f1f3d2eecc9d3",
+    "b052cec243004986b245dff18192899b",
+    "5f2e3c8c6f17457ca4e3993974a8e897",
+    "e8a4f3e5b6764f42935886fc05f47c1a",
+    "f183fa2eaa3e4d808184274a812325e6",
+    "cf3193237fa4428fa61d91448541fc11",
+    "2a429ad5e243487ba830dcd863c73b64",
+    "ffe5311cd3e045829736b4179df2e9b7",
+    "7968fd333d2e4fb68b0cb5f76dc6583c",
+    "e75371117f8e48f4911084884bc34859",
+    "bc6f6cf1b18c4a6d89c805ae78341612",
+    "88f6d69e90a1481a8ff1886c433c4df6",
+    "c6c1c34aed0e4ea2aaae6d5db9b427df",
+    "a655db8fba0049f89798fe744d83528a",
+    "bb63e47da7ff4be9b7e80313ae04011e",
+    "7408a4289312413fa72a0f9fde9326ee",
+    "ce28d4255f4c4053ae0c53da286d1b3e",
+    "d26c1ce0e0e2416c9b9b4139da129bde",
+    "27e2bd279cec4b61a001ec870416ad15",
+    "a3e430c5af264090a26a64548b81b830",
+    "125664197903491387d3a3221980967c",
+    "cbc7ef9a0b7649b5b895d73ae577148a",
+    "8229a6748551426cba1692f865af6afb",
+    "ed5d0b7cd22a4a40bd9551e046492ed4",
+    "0d7a560489414d9db3edb55e66fb0803",
+    "cfcf52dbd0814c9a9be94e5519a10c9f",
+    "9f5a8e85aecf4ab2b33d4ab945e1948b",
+    "2bf90c0cd3cb4059b15edbc4f0c1eca3",
+    "108cc4ba309b41a889cccc4b90bbcb7e",
+    "e65ae215b6754703a98681a7aab008aa",
+    "5fb2841b0ae5472a8a80c5545f573ab9",
+    "99b42afe77d24af69cde3807708347dc",
+    "9778c7492fed4c54bbae57248a7734a3",
+    "8685bc3d34714364ac4fdbccd7730989",
+    "22e136ae6dda462cbeccc05ad824576b",
+    "8b2b6c7628a94efca87e3febb67a9b8a",
+    "a34a82acc3b742d5a9af7770a1a798af",
+    "e4093973108d40669fa7c4d79e6f11aa",
+    "1e2e8235333c4daf9f415ccb2b9407fb",
+    "019d842087a9440ea98fad4fb4deab7b",
+    "8d3a98a6ddc749d4b1c6f480e4d193d3",
+    "aa13de8311974c0a998da66c63f751ed",
+    "73bf19964d0046a094932631ba991051",
+    "c2afe09588d14ce684c0917067fc60a1",
+    "e583ce7e166e4aab859ace7a4789d991",
+    "7d4878b072af4151abb62beb1630d083",
+    "057a432a872b4468ae33b556133b4f9b",
+    "764620b2befe4fc6b504594663a12065",
+    "635f71de611c45dc90c2f92121fb5dc8",
+    "91c75759a3d644f98f94653e2253a1d3",
+    "8a330267da9d4558a0dfda600c3aa03b",
+    "d317ce4f405e4fd0b231cfe031d2a450",
+    "d41133ad73a14c2d94ba1400f125338b",
+    "385ab2deffc04fad8d1616f2e32a0211",
+    "f7b44730c3c94af5abdc8715f244fc76",
+    "8ab330a602ce4001804e93f2425839bd",
+    "3c481ebfd65348248b76e737157a5116",
+    "28c487dca14f49d8886e92ad39e89217",
+    "e5dcc2b48c204287b354d73d88d239f5",
+    "d68700e29d7e480dbc57cd36bbb7e297",
+    "badad8c63cc24ed4b12c590d3716fa5c",
+    "de89faa18b2849f7afc6fe4065d41aeb",
+    "94ad7c99e9184c0d92ea1db0097b3b0b",
+    "03e633d10d8341cc9f13f2baa974b826",
+    "c8efda59091e44a9887902b2009bbdae",
+    "8102dfa7db0e4de8a460dba756a5a859",
+    "1a7ea2d1e1744c9abe223729c006ef2f",
+    "b0a8d95b27244f9aa303f476015d81d0",
+    "be39c07afba549478a524e2995e3acc9",
+    "eae23ac20a8d45fc86edd91b9a1c7e12",
+    "98b3f0988a2f45f7965deac2dec6e6cb",
+    "9a081bf2888a459a82c9c47c64b7d250",
+    "c43c9e954bb54642a3ddf0d0ad669032",
+    "17bad19ae52a4feba9735f53f2fe937d"
+  ]
+}

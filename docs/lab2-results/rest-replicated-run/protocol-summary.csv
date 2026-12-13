@@ -1,0 +1,3 @@
+mode,phase,samples,failures,mean_ms,stdev_ms,p50_ms,p95_ms,hit_ratio_pct
+disabled,begin_complete_duration_sum,300,0,47.065282333333336,16.0549053834967,44.79405,74.78359999999999,0.0
+enabled,begin_complete_duration_sum,300,0,46.16660066666667,15.177752644598,44.771249999999995,70.5168,0.0

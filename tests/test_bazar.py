@@ -47,7 +47,7 @@ class ServiceHarness:
         self.catalog_db = str(Path(directory) / "catalog.sqlite3")
         self.order_db = str(Path(directory) / "order.sqlite3")
         self.catalog = load_module(
-            "bazar_catalog_test", "catalog/app.py", {"CATALOG_DB_PATH": self.catalog_db}
+            "bazar_catalog_test", "catalog/app.py", {"CATALOG_DB_PATH": self.catalog_db, "CATALOG_FRONTEND_URLS": ""}
         )
         self.order = load_module(
             "bazar_order_test",

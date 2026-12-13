@@ -1,0 +1,14 @@
+{
+  "attempt_states": {
+    "completed": 892
+  },
+  "catalogs_agree": true,
+  "order_ledgers_agree": true,
+  "negative_stock": false,
+  "tests": {
+    "passed": 84,
+    "failed": 0,
+    "skipped": 0
+  },
+  "scope": "after both benchmark attempts and final test suite"
+}

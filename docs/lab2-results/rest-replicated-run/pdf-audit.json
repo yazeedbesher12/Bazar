@@ -1,0 +1,24 @@
+{
+  "pages": 3,
+  "sizes_pt": [
+    [
+      595.2755737304688,
+      841.8897705078125
+    ],
+    [
+      595.2755737304688,
+      841.8897705078125
+    ],
+    [
+      595.2755737304688,
+      841.8897705078125
+    ]
+  ],
+  "student_ids": [
+    "12217338",
+    "12218356"
+  ],
+  "sha256": "3ecdfa4525eda7a11957cd02772812ca4c4632cf8eed5d9038f27a869dc9fbd0",
+  "renderer": "pypdfium2; 1.7 scale",
+  "visual_inspection": "passed; all three rendered pages inspected, no clipping or overlap"
+}

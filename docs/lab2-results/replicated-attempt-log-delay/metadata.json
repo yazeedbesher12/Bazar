@@ -1,0 +1,71 @@
+{
+  "scope": "replicated-docker",
+  "automatic_invalidation": true,
+  "started_at_utc": "2026-12-12T20:08:41.174950+00:00",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "repetitions_per_round": 100,
+  "dependencies": {
+    "Flask": "3.1.2",
+    "Werkzeug": "3.1.9",
+    "requests": "2.32.5",
+    "matplotlib": "3.11.2"
+  },
+  "warmups_per_phase": 10,
+  "rounds": 3,
+  "observations": [
+    {
+      "mode": "disabled",
+      "round": 0,
+      "initial_books": [
+        {
+          "id": 1,
+          "price": 12.5,
+          "quantity": 130,
+          "title": "How to get a good grade in DOS in 40 minutes a day.",
+          "topic": "distributed systems"
+        },
+        {
+          "id": 2,
+          "price": 10.0,
+          "quantity": 10,
+          "title": "RPCs for Noobs.",
+          "topic": "distributed systems"
+        },
+        {
+          "id": 3,
+          "price": 10.0,
+          "quantity": 10,
+          "title": "Xen and the Art of Surviving Undergraduate School.",
+          "topic": "undergraduate school"
+        },
+        {
+          "id": 4,
+          "price": 10.0,
+          "quantity": 10,
+          "title": "Cooking for the Impatient Undergrad.",
+          "topic": "undergraduate school"
+        }
+      ],
+      "final_catalog_book": {
+        "id": 1,
+        "price": 12.5,
+        "quantity": 20,
+        "title": "How to get a good grade in DOS in 40 minutes a day.",
+        "topic": "distributed systems"
+      },
+      "final_frontend_book": {
+        "id": 1,
+        "price": 12.5,
+        "quantity": 20,
+        "title": "How to get a good grade in DOS in 40 minutes a day.",
+        "topic": "distributed systems"
+      },
+      "frontend_matches_catalog_after_purchases": true
+    }
+  ],
+  "status": "failed",
+  "service_source_commit": "32814a8545ef63b4d6972b071b672c1affec724f",
+  "error": "Cannot verify cache classification from Frontend logs",
+  "finished_at_utc": "2026-12-12T20:10:21.997345+00:00"
+}

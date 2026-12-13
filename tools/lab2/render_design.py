@@ -39,7 +39,7 @@ def main():
     def footer(canvas, doc):
         canvas.setFont("Helvetica", 8)
         canvas.setFillColor(colors.HexColor("#536b78"))
-        canvas.drawString(48, 24, "Bazar.com | Lab 2 | 2026-12-11")
+        canvas.drawString(48, 24, "Bazar.com | Lab 2 | 2026-12-13")
         canvas.drawRightString(A4[0] - 48, 24, f"Page {doc.page}")
 
     document.build(content, onFirstPage=footer, onLaterPages=footer)

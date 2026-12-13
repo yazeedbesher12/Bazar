@@ -1,0 +1,70 @@
+{
+  "disposable": true,
+  "scope": "independent-rest-replicated-docker",
+  "automatic_invalidation": true,
+  "rest_replication": true,
+  "modes": {
+    "enabled": {
+      "frontend_url": "http://127.0.0.1:32794",
+      "frontend_log": "C:\\Users\\DVDSTORE\\AppData\\Local\\Temp\\bazar-rest-phase5-3jmw3f08\\frontend.log",
+      "catalog_urls": [
+        "http://127.0.0.1:32792",
+        "http://127.0.0.1:32793"
+      ],
+      "order_urls": [
+        "http://127.0.0.1:32790",
+        "http://127.0.0.1:32791"
+      ],
+      "catalog_targets": [
+        "http://catalog-primary:5001",
+        "http://catalog-secondary:5001"
+      ],
+      "order_targets": [
+        "http://order-primary:5002",
+        "http://order-secondary:5002"
+      ],
+      "order_logs": [
+        "C:\\Users\\DVDSTORE\\AppData\\Local\\Temp\\bazar-rest-phase5-3jmw3f08\\order-primary.log",
+        "C:\\Users\\DVDSTORE\\AppData\\Local\\Temp\\bazar-rest-phase5-3jmw3f08\\order-secondary.log"
+      ],
+      "verification_frontends": [
+        "http://127.0.0.1:32795"
+      ],
+      "frontend_token_env": "BAZAR_FRONTEND_RECOVERY_TOKEN",
+      "catalog_token_env": "BAZAR_CATALOG_REPLICATION_TOKEN",
+      "order_token_env": "BAZAR_ORDER_REPLICATION_TOKEN",
+      "wait_for_access_log": true
+    },
+    "disabled": {
+      "frontend_url": "http://127.0.0.1:32795",
+      "frontend_log": "C:\\Users\\DVDSTORE\\AppData\\Local\\Temp\\bazar-rest-phase5-3jmw3f08\\frontend-disabled.log",
+      "catalog_urls": [
+        "http://127.0.0.1:32792",
+        "http://127.0.0.1:32793"
+      ],
+      "order_urls": [
+        "http://127.0.0.1:32790",
+        "http://127.0.0.1:32791"
+      ],
+      "catalog_targets": [
+        "http://catalog-primary:5001",
+        "http://catalog-secondary:5001"
+      ],
+      "order_targets": [
+        "http://order-primary:5002",
+        "http://order-secondary:5002"
+      ],
+      "order_logs": [
+        "C:\\Users\\DVDSTORE\\AppData\\Local\\Temp\\bazar-rest-phase5-3jmw3f08\\order-primary.log",
+        "C:\\Users\\DVDSTORE\\AppData\\Local\\Temp\\bazar-rest-phase5-3jmw3f08\\order-secondary.log"
+      ],
+      "verification_frontends": [
+        "http://127.0.0.1:32794"
+      ],
+      "frontend_token_env": "BAZAR_FRONTEND_RECOVERY_TOKEN",
+      "catalog_token_env": "BAZAR_CATALOG_REPLICATION_TOKEN",
+      "order_token_env": "BAZAR_ORDER_REPLICATION_TOKEN",
+      "wait_for_access_log": true
+    }
+  }
+}

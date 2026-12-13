@@ -1,0 +1,25 @@
+{
+  "scope": "independent-rest-replicated-docker",
+  "samples": 4800,
+  "groups": 16,
+  "failures": 0,
+  "statistics": "mean, median, sample SD, nearest-rank p95, counts and hit ratios independently recomputed",
+  "graphs": {
+    "automatic-consistency.png": "f65dcf7b928586d3f40107b576976cb31a307b6020b07847d357feefb181d046",
+    "consistency-overhead.png": "b3664bb544b930feb79c1f9818186201d7bc2aee88d937c68b082688ac887596",
+    "hit-vs-miss.png": "bae2e99d59786798aa0035b9c88521657f3806009dfe17e1258083b36e9b5e37",
+    "lookup-comparison.png": "a99c1367111690a797d6315d918378737533cafbbc507cc21736dbe766a22a84",
+    "post-invalidation.png": "3f6a0ccef2ac21872d021e2fa56b946ee81f701cd07b9ed29999f04156dc859d",
+    "purchase-comparison.png": "6b4a3a979dd5268c7097033f5f0840d85b5f19d30c6ce4dfc6016f273454b35a"
+  },
+  "enabled_latency_reduction_pct": {
+    "automatic_post_update_lookup": 6.377961978495183,
+    "invalidation_begin": 2.617290916713652,
+    "invalidation_complete": 1.171054406077921,
+    "lookup_repeat": 44.53724026519002,
+    "lookup_workload": 48.86937669027914,
+    "post_invalidation_lookup": 1.1645566882756524,
+    "purchase": -11.515780878335518,
+    "synchronized_update": -2.2427138142331096
+  }
+}

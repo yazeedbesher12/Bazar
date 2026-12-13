@@ -1,0 +1,55 @@
+# Disposable two-replica overlay. Use with compose.yaml and a fresh project name.
+x-catalog: &catalog
+  CATALOG_PRIMARY_PATH: /data/catalog.sqlite3
+  CATALOG_MIRROR_PATH: /data/catalog2.sqlite3
+  CATALOG_FRONTEND_URLS: http://frontend:5000,http://frontend-disabled:5000
+
+x-frontend: &frontend
+  CATALOG_URLS: http://catalog:5001,http://catalog2:5001
+  ORDER_URLS: http://order:5002,http://order2:5002
+  FRONTEND_FORWARD_LIMIT: "3"
+
+services:
+  frontend:
+    environment:
+      <<: *frontend
+      CACHE_ENABLED: "true"
+  frontend-disabled:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "127.0.0.1:5003:5000"
+    environment:
+      <<: *frontend
+      CACHE_ENABLED: "false"
+  catalog:
+    environment:
+      <<: *catalog
+      CATALOG_DB_PATH: /data/catalog.sqlite3
+  catalog2:
+    build:
+      context: .
+      dockerfile: catalog/Dockerfile
+    environment:
+      <<: *catalog
+      CATALOG_DB_PATH: /data/catalog2.sqlite3
+    volumes:
+      - catalog_data:/data
+    ports:
+      - "127.0.0.1:5004:5001"
+  order:
+    environment:
+      ORDER_DB_PATH: /data/order.sqlite3
+      CATALOG_URL: http://catalog:5001
+  order2:
+    build:
+      context: .
+      dockerfile: order/Dockerfile
+    environment:
+      ORDER_DB_PATH: /data/order.sqlite3
+      CATALOG_URL: http://catalog2:5001
+    volumes:
+      - order_data:/data
+    ports:
+      - "127.0.0.1:5005:5002"

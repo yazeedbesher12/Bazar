@@ -1,0 +1,19 @@
+Scope: independent-rest-replicated-docker; actual HTTP, no mocked responses.
+Automatic backend invalidation configured: True.
+
+> client.py --frontend-url <isolated-frontend> info 1
+Book 1: How to get a good grade in DOS in 40 minutes a day.
+Topic: distributed systems
+Quantity: 20
+Price: 12.50
+
+> POST /cache/updates/1/begin
+{"operation_id": "c9a8639d54444ef4a1fe999e575026ff"}
+{"book_id": 1, "lookups_blocked": true, "operation_id": "c9a8639d54444ef4a1fe999e575026ff", "pending_updates": 1, "status": "pending"}
+> GET /info/1 (during update)
+{"error": {"code": "consistency_unavailable", "message": "Book temporarily unavailable while catalog consistency is uncertain."}}
+> POST /cache/updates/1/complete
+{"operation_id": "c9a8639d54444ef4a1fe999e575026ff", "outcome": "rolled_back"}
+{"book_id": 1, "lookups_blocked": false, "operation_id": "c9a8639d54444ef4a1fe999e575026ff", "pending_updates": 0, "status": "rolled_back"}
+> GET /info/1 (after safe rollback acknowledgement)
+{"id": 1, "price": 12.5, "quantity": 20, "title": "How to get a good grade in DOS in 40 minutes a day.", "topic": "distributed systems"}

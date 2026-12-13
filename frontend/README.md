@@ -1,5 +1,10 @@
 # Lab 2 Frontend
 
+The current independent REST deployment uses compose.rest.yaml, durable
+[restart admission](../docs/frontend-recovery.md), and authenticated callbacks.
+See the [execution guide](../docs/lab2-execution.md). The implementation plan
+below records the original Frontend development checkpoint.
+
 ## Design and implementation plan
 
 Keep the existing Flask routes, response validation, raw JSON forwarding, error
@@ -35,9 +40,9 @@ and `ORDER_URLS=http://order1:5002,http://order2:5002`. Use the actual service D
 names supplied by the teammate managing replicas. Nonempty lists take precedence
 over legacy URLs. Malformed lists, booleans, and capacities fail at startup.
 
-Compose is intentionally unchanged. Adding variables to a host `.env` file alone
-does not inject them into the current Compose service. The Compose owner must
-pass the new settings to Frontend when configuring replicas.
+The original Frontend checkpoint left Compose unchanged. The current REST files
+explicitly inject replica lists, recovery configuration and callback credentials.
+A host `.env` file alone does not inject settings into a container.
 
 ## Lookup behavior and update coordination
 
@@ -68,15 +73,13 @@ also apply when `CACHE_ENABLED=false`. Blocked/obsolete lookups return a structu
 See [the Catalog integration contract](../docs/cache-invalidation-api.md) for
 complete JSON examples, idempotency rules, failure recovery, and restart limits.
 The Frontend endpoints do not perform database writes or verify replica agreement.
-Catalog must call them around **every** stock/price mutation, including purchase
-decrements, and confirm synchronization before completing an operation. Until
-Catalog integrates the protocol, cached values can still become stale. Catalog,
-Order, their databases, and Compose are unchanged.
+Catalog calls them around **every** stock/price mutation, including purchase
+decrements, and confirms synchronization before completing an operation. The
+original Step 2 checkpoint left Catalog, Order and Compose unchanged; the final
+REST deployment now implements this integration.
 
-Step 3 should integrate and verify this protocol with real Catalog replicas,
-coordinate recovery after restarts, and address multiple Frontend processes and
-durable update tracking. Completed operation IDs are retained in memory for
-idempotency and currently have no expiration or size bound.
+Subsequent phases integrated real Catalog replicas, callback fanout and durable
+restart tracking. Completed operation IDs have no expiration or size bound.
 
 Run all tests from the repository root:
 
@@ -105,5 +108,15 @@ tests and 20 new consistency tests. `git diff --check` also passed. No live back
 replicas or Docker containers were needed or tested.
 
 Step 3 adds [real-HTTP tests, benchmark tooling, and final documentation](../docs/lab2-execution.md).
-See [the measurements and pending integration checks](../docs/lab2-results.md)
-before interpreting cache performance or assuming backend consistency is ready.
+See [the final independent REST measurements](../docs/lab2-results.md) and
+[Docker verification](../docs/lab2-rest-docker-verification.md) for current evidence.
+
+
+## Historical shared-storage status, 2026-12-12
+
+The earlier backend implemented the callback contract with two Catalog files
+coordinated on one host and two Orders sharing a ledger. The final REST
+implementation replaces that shared storage with four exclusive databases,
+authenticated synchronization and durable Frontend recovery. Current instructions
+are in [execution](../docs/lab2-execution.md), [recovery](../docs/frontend-recovery.md)
+and [results](../docs/lab2-results.md).

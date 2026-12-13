@@ -1,0 +1,121 @@
+# Five-service normal deployment with independent local storage.
+x-runtime: &runtime
+  restart: "no"
+  command: ["gunicorn", "--bind", "0.0.0.0:5001", "--workers", "1", "--worker-class", "gthread", "--threads", "8", "--access-logfile", "-", "--error-logfile", "-", "--capture-output", "app:app"]
+
+x-catalog-env: &catalog-env
+  CATALOG_DB_PATH: /data/catalog.sqlite3
+  CATALOG_REPLICATION_EPOCH: ${REPLICATION_EPOCH:-rest-lab2-v1}
+  CATALOG_REPLICATION_TOKEN: ${CATALOG_REPLICATION_TOKEN:?Set Catalog token in a private env file}
+  FRONTEND_RECOVERY_TOKEN: ${FRONTEND_RECOVERY_TOKEN:?Set Frontend token in a private env file}
+  CATALOG_FRONTEND_URLS: http://frontend:5000
+
+x-order-env: &order-env
+  ORDER_DB_PATH: /data/order.sqlite3
+  ORDER_REPLICATION_EPOCH: ${REPLICATION_EPOCH:-rest-lab2-v1}
+  ORDER_REPLICATION_TOKEN: ${ORDER_REPLICATION_TOKEN:?Set Order token in a private env file}
+  ORDER_CATALOG_REPLICATION_TOKEN: ${CATALOG_REPLICATION_TOKEN:?Set Catalog token}
+  ORDER_CATALOG_PRIMARY_URL: http://catalog-primary:5001
+  CATALOG_URL: http://catalog-primary:5001
+  ORDER_COORDINATOR_CAPACITY: "2"
+
+x-frontend-env: &frontend-env
+  CATALOG_URLS: http://catalog-primary:5001,http://catalog-secondary:5001
+  ORDER_URLS: http://order-primary:5002,http://order-secondary:5002
+  FRONTEND_FORWARD_LIMIT: "3"
+  FRONTEND_RECOVERY_ENABLED: "true"
+  FRONTEND_RECOVERY_PROTECT_ALL: "true"
+  FRONTEND_RECOVERY_DB_PATH: /data/invalidations.sqlite3
+  FRONTEND_CATALOG_PRIMARY_URL: http://catalog-primary:5001
+  FRONTEND_CATALOG_REPLICATION_TOKEN: ${CATALOG_REPLICATION_TOKEN:?Set Catalog token}
+  FRONTEND_RECOVERY_TOKEN: ${FRONTEND_RECOVERY_TOKEN:?Set Frontend token}
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    command: ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "--worker-class", "gthread", "--threads", "8", "--access-logfile", "-", "--error-logfile", "-", "--capture-output", "app:app"]
+    environment:
+      <<: *frontend-env
+      FRONTEND_SELF_URL: http://frontend:5000
+      CACHE_ENABLED: "true"
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-5000}:5000"
+    volumes:
+      - rest_frontend_data:/data
+
+  catalog-primary:
+    <<: *runtime
+    build:
+      context: .
+      dockerfile: catalog/Dockerfile
+    environment:
+      <<: *catalog-env
+      CATALOG_REPLICA_ROLE: primary
+      CATALOG_REPLICA_ID: catalog-primary
+      CATALOG_PEER_ID: catalog-secondary
+      CATALOG_SELF_URL: http://catalog-primary:5001
+      CATALOG_PEER_URL: http://catalog-secondary:5001
+    ports:
+      - "127.0.0.1:${CATALOG_PRIMARY_PORT:-5001}:5001"
+    volumes:
+      - rest_catalog_primary_data:/data
+
+  catalog-secondary:
+    <<: *runtime
+    build:
+      context: .
+      dockerfile: catalog/Dockerfile
+    environment:
+      <<: *catalog-env
+      CATALOG_REPLICA_ROLE: secondary
+      CATALOG_REPLICA_ID: catalog-secondary
+      CATALOG_PEER_ID: catalog-primary
+      CATALOG_SELF_URL: http://catalog-secondary:5001
+      CATALOG_PEER_URL: http://catalog-primary:5001
+    ports:
+      - "127.0.0.1:${CATALOG_SECONDARY_PORT:-5004}:5001"
+    volumes:
+      - rest_catalog_secondary_data:/data
+
+  order-primary:
+    build:
+      context: .
+      dockerfile: order/Dockerfile
+    command: ["gunicorn", "--bind", "0.0.0.0:5002", "--workers", "1", "--worker-class", "gthread", "--threads", "8", "--access-logfile", "-", "--error-logfile", "-", "--capture-output", "app:app"]
+    environment:
+      <<: *order-env
+      ORDER_REPLICA_ROLE: primary
+      ORDER_REPLICA_ID: order-primary
+      ORDER_PEER_ID: order-secondary
+      ORDER_SELF_URL: http://order-primary:5002
+      ORDER_PEER_URL: http://order-secondary:5002
+    ports:
+      - "127.0.0.1:${ORDER_PRIMARY_PORT:-5002}:5002"
+    volumes:
+      - rest_order_primary_data:/data
+
+  order-secondary:
+    build:
+      context: .
+      dockerfile: order/Dockerfile
+    command: ["gunicorn", "--bind", "0.0.0.0:5002", "--workers", "1", "--worker-class", "gthread", "--threads", "8", "--access-logfile", "-", "--error-logfile", "-", "--capture-output", "app:app"]
+    environment:
+      <<: *order-env
+      ORDER_REPLICA_ROLE: secondary
+      ORDER_REPLICA_ID: order-secondary
+      ORDER_PEER_ID: order-primary
+      ORDER_SELF_URL: http://order-secondary:5002
+      ORDER_PEER_URL: http://order-primary:5002
+    ports:
+      - "127.0.0.1:${ORDER_SECONDARY_PORT:-5005}:5002"
+    volumes:
+      - rest_order_secondary_data:/data
+
+volumes:
+  rest_catalog_primary_data:
+  rest_catalog_secondary_data:
+  rest_order_primary_data:
+  rest_order_secondary_data:
+  rest_frontend_data:

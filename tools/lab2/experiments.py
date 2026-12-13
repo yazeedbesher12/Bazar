@@ -1,6 +1,7 @@
 """Shared experiment primitives. These tools only target disposable fixtures."""
 
 import csv
+import os
 import statistics
 import time
 from collections import defaultdict
@@ -81,21 +82,43 @@ class Probe:
         self.round = 0
 
     def call(self, method, base, path, payload=None, expected=200, phase=None, iteration=0):
+        headers = {}
+        token_env = self.settings.get("frontend_token_env")
+        if token_env and base == self.settings["frontend_url"] and path.startswith(("/cache/updates/", "/internal/frontend/")):
+            token = os.environ.get(token_env)
+            if not token:
+                raise ConfigurationError("Missing Frontend credential environment variable")
+            headers["X-Frontend-Token"] = token
         offset = self.log.stat().st_size
         start = time.perf_counter_ns()
         status = 0
         response = None
+        capture_error = None
         try:
             response = requests.request(method, base.rstrip("/") + path, json=payload,
-                                        timeout=(2, 60), allow_redirects=False)
+                                        timeout=(2, 60), allow_redirects=False, headers=headers)
             status = response.status_code
         finally:
             elapsed = (time.perf_counter_ns() - start) / 1_000_000
-            evidence = cache_events(self.log.read_bytes()[offset:].decode("utf-8", errors="replace"))
+            text = self.log.read_bytes()[offset:].decode("utf-8", errors="replace")
+            if self.settings.get("wait_for_access_log"):
+                marker = f'"{method} {path} '
+                if base != self.settings["frontend_url"]:
+                    marker = f'"POST /cache/updates/{path.rsplit("/", 1)[-1]}/complete '
+                if base == self.settings["frontend_url"] or method == "PATCH":
+                    deadline = time.monotonic() + 2
+                    while marker not in text and time.monotonic() < deadline:
+                        time.sleep(0.005)
+                        text = self.log.read_bytes()[offset:].decode("utf-8", errors="replace")
+                    if marker not in text:
+                        capture_error = RuntimeError("Timed out waiting for captured access log")
+            evidence = cache_events(text)
             if phase is not None:
                 self.rows.append({"mode": self.mode, "phase": phase, "round": self.round, "iteration": iteration,
                                   "method": method, "path": path, "status": status,
                                   "expected_status": expected, "elapsed_ms": round(elapsed, 6), **evidence})
+        if capture_error:
+            raise capture_error
         if status != expected:
             raise RuntimeError(f"{method} {path}: expected {expected}, received {status}: {response.text[:200]}")
         return response.json()

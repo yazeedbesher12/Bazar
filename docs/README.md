@@ -1,29 +1,32 @@
 # Submission documentation
 
-The submission documents are:
+## Current Lab 2: independent REST replication
 
-- [Design report](design-report.md): architecture, implementation, concurrency,
-  evaluation, trade-offs, limitations, and running instructions.
-- [PDF report](design-report.pdf): A4 edition for submission.
-- [Verification record](verification.md): actual Step 4 host and Docker checks,
-  results, and historical environment blockers.
-- [Sample output](sample-output.txt): captured CLI and verification output.
+- [Three-page academic PDF](lab2-design.pdf) and [editable source](lab2-design.md).
+- [Setup, authenticated startup, live tests and reproduction](lab2-execution.md).
+- [Final REST results and analysis](lab2-results.md).
+- [Raw samples, summary and graphs](lab2-results/rest-replicated-run/results.md).
+- [Catalog protocol](catalog-rest-replication.md), [Order protocol](order-rest-replication.md)
+  and [Frontend restart recovery](frontend-recovery.md).
+- [Invalidation JSON contract](cache-invalidation-api.md).
+- [Phase 4 actual Docker and fault verification](lab2-rest-docker-verification.md).
+- [Submission compliance audit](lab2-submission-audit.md) and
+  [complete intended file inventory](lab2-submission-files.txt).
 
-The [root README](../README.md) contains complete setup, API, CLI, and test
-instructions. The report summarizes the verified implementation; the evidence
-files retain the original measurements and distinguish host mocks from real
-Docker execution.
+The normal REST deployment has five services with independent backend databases.
+A sixth Frontend is used only for cache-disabled experiments. Docker verification
+used one host; actual separate-machine deployment is not verified. The audit
+states that remaining compliance limitation explicitly.
 
-## Lab 2
+## Historical evidence
 
-- [Three-page design report](lab2-design.pdf) and [editable source](lab2-design.md).
-- [Installation, integration tests, and benchmark commands](lab2-execution.md).
-- [Frontend invalidation API contract for Catalog integration](cache-invalidation-api.md).
-- [Experimental results, charts, and integration blockers](lab2-results.md).
-- [Raw measurements and generated tables](lab2-results/host-baseline/results.md).
-- [Actual CLI/protocol output](lab2-results/host-baseline/sample-program-output.txt).
-- [Final test transcript and Docker readiness evidence](lab2-verification.txt).
+- [Earlier shared-storage benchmark](lab2-results/replicated-run/results.md) and
+  [Docker verification](lab2-docker-verification.md).
+- [Single-replica Lab 2 host baseline](lab2-results/host-baseline/results.md).
+- Lab 1 [design](design-report.md), [PDF](design-report.pdf),
+  [verification](verification.md) and [actual output](sample-output.txt).
 
-Lab 2 results currently cover single-replica host HTTP only. Backend replication,
-automatic invalidation callbacks, and updated Compose are not present in the
-verified source; replicated experiments remain pending and are clearly marked.
+These retain their original architectures, limitations and measurements. They
+must not be presented as measurements of the final independent REST stack.
+The [root README](../README.md) points to the current deployment and preserves
+historical Lab 1 workflows below it.

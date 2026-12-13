@@ -81,3 +81,155 @@ class ExperimentUnitTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+class AutomaticBenchmarkTests(unittest.TestCase):
+    def test_missing_persisted_purchase_fails_workload(self):
+        from tools.lab2.benchmark import mode_workload
+        probe = mock.Mock()
+        probe.settings = {"catalog_urls": ["http://c1", "http://c2"], "order_urls": ["http://o1"]}
+        probe.books.return_value = {"quantity": 20, "price": 12.5}
+        probe.front.return_value = {"attempt_id": "a" * 32}
+        # Skip setup query loops and the update loop to isolate receipt validation.
+        probe.call.return_value = {}
+        probe.books.return_value = {"quantity": 20, "price": 12.5}
+        with mock.patch("tools.lab2.benchmark.range", side_effect=[range(1, 5), range(1, 5), [], [], [], [], [0]]):
+            with self.assertRaisesRegex(RuntimeError, "Purchase attempt missing"):
+                mode_workload(probe, 1, 0, True)
+
+
+class LogCaptureTests(unittest.TestCase):
+    def test_delayed_log_is_collected_after_latency_timer(self):
+        from threading import Timer
+        import json
+        with tempfile.TemporaryDirectory() as directory:
+            log = Path(directory) / "front.log"
+            log.write_text("")
+            settings = {"frontend_url": "http://front", "frontend_log": str(log),
+                        "wait_for_access_log": True}
+            response = mock.Mock(status_code=200)
+            response.json.return_value = {"ok": True}
+            timer = Timer(0.08, lambda: log.write_text('CACHE HIT book_id=1\n"GET /info/1 HTTP/1.1" 200\n'))
+            timer.start()
+            try:
+                probe = Probe("enabled", settings)
+                with mock.patch("requests.request", return_value=response):
+                    probe.front("GET", "/info/1", phase="lookup")
+                self.assertEqual(1, probe.rows[0]["cache_hits"])
+                self.assertLess(probe.rows[0]["elapsed_ms"], 70)
+            finally:
+                timer.join()
+
+
+class AuthenticatedProbeTests(unittest.TestCase):
+    def test_callback_credential_is_loaded_from_environment(self):
+        import os
+        with tempfile.TemporaryDirectory() as directory:
+            log = Path(directory) / "frontend.log"
+            log.write_text("")
+            settings = {"frontend_url": "http://front", "frontend_log": str(log),
+                        "frontend_token_env": "BAZAR_TEST_FRONTEND_TOKEN"}
+            with mock.patch.dict(os.environ, {"BAZAR_TEST_FRONTEND_TOKEN": "private-test-value"}):
+                with mock.patch("requests.request", return_value=mock.Mock(status_code=200, json=lambda: {})) as http:
+                    Probe("enabled", settings).front("POST", "/cache/updates/1/begin")
+                    self.assertEqual({"X-Frontend-Token": "private-test-value"}, http.call_args.kwargs["headers"])
+
+
+class RestVerificationTests(unittest.TestCase):
+    def fixture(self, directory):
+        from tools.lab2.rest_checks import RestChecks
+        value = config()
+        value["modes"]["enabled"]["catalog_urls"] = ["http://c1", "http://c2"]
+        value["modes"]["enabled"]["order_urls"] = ["http://o1", "http://o2"]
+        check = RestChecks(value, directory)
+        operation = {"state": "done", "envelope": {"operation_id": "a" * 32, "status": 200,
+                     "command": {"book_id": 1, "delta": -1, "cents": None},
+                     "before": {"quantity": 2, "version": 0}, "after": {"quantity": 1, "version": 1}}}
+        catalog = {"books": [{"id": 1, "quantity": 1, "version": 1}], "sequence": 1, "blocked": []}
+        orders = {"attempts": [{"attempt_id": "a" * 32, "book_id": 1, "status": "completed"}], "events": ["event"]}
+        def get(url, path, kind=None):
+            if path == "/ready": return {"state": "ready"}
+            if path.endswith("recovery/state"): return {"state": "ready", "operations": []}
+            if path == "/internal/catalog/snapshot": return catalog
+            if path == "/internal/catalog/operations": return {"operations": [operation]}
+            if path.startswith("/internal/catalog/operations/"): return operation
+            return orders
+        check.get = mock.Mock(side_effect=get)
+        return check, operation, catalog, orders
+
+    def test_agreement_and_single_decrement_are_recorded(self):
+        with tempfile.TemporaryDirectory() as directory:
+            check, operation, _, _ = self.fixture(directory)
+            check.purchase({"attempt_id": "a" * 32, "book_id": 1})
+            result = check.checkpoint("after-purchase")
+            self.assertEqual(1, result["verified_benchmark_purchases"])
+            self.assertTrue((Path(directory) / "consistency.json").exists())
+            with self.assertRaisesRegex(RuntimeError, "duplicate"):
+                check.purchase({"attempt_id": "a" * 32, "book_id": 1})
+
+    def test_unresolved_or_negative_fixture_fails_closed(self):
+        for fault in ("journal", "stock", "order"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as directory:
+                check, op, catalog, orders = self.fixture(directory)
+                if fault == "journal": op["state"] = "committed"
+                if fault == "stock": catalog["books"][0]["quantity"] = -1
+                if fault == "order": orders["attempts"][0]["status"] = "unknown"
+                with self.assertRaises(RuntimeError): check.checkpoint(fault)
+
+    def test_disagreement_is_not_counted_as_success(self):
+        with tempfile.TemporaryDirectory() as directory:
+            check, _, _, _ = self.fixture(directory)
+            original = check.get.side_effect
+            def disagree(url, path, kind=None):
+                if url == "http://o2": return {"attempts": [], "events": []}
+                return original(url, path, kind)
+            check.get.side_effect = disagree
+            with self.assertRaisesRegex(RuntimeError, "disagreement"): check.checkpoint("mismatch")
+            self.assertFalse(check.output.exists())
+
+    def test_wrong_decrement_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            check, op, _, _ = self.fixture(directory)
+            op["envelope"]["after"]["quantity"] = 0
+            with self.assertRaisesRegex(RuntimeError, "single committed"):
+                check.purchase({"attempt_id": "a" * 32, "book_id": 1})
+
+    def test_log_timeout_retains_http_measurement(self):
+        with tempfile.TemporaryDirectory() as directory:
+            log = Path(directory) / "front.log"
+            log.write_text("")
+            probe = Probe("enabled", {"frontend_url": "http://front", "frontend_log": str(log), "wait_for_access_log": True})
+            with mock.patch("requests.request", return_value=mock.Mock(status_code=200)), mock.patch(
+                    "tools.lab2.experiments.time.monotonic", side_effect=[0, 3]):
+                with self.assertRaisesRegex(RuntimeError, "captured access log"):
+                    probe.front("GET", "/info/1", phase="lookup")
+            self.assertEqual(1, len(probe.rows))
+            self.assertEqual(200, probe.rows[0]["status"])
+
+
+class ResultAuditTests(unittest.TestCase):
+    def test_failed_run_cannot_be_certified(self):
+        import json
+        from tools.lab2.audit_results import audit
+        with tempfile.TemporaryDirectory() as directory:
+            Path(directory, "metadata.json").write_text(json.dumps({"status": "failed"}))
+            with self.assertRaisesRegex(ValueError, "incomplete or failed"):
+                audit(directory)
+
+    def test_corrupted_summary_cannot_be_certified(self):
+        import json
+        from tools.lab2.audit_results import audit, PHASES
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "metadata.json").write_text(json.dumps({"status": "completed", "rounds": 1, "repetitions_per_round": 2}))
+            rows = [dict(mode=mode, phase=phase, round=0, iteration=i, status=200, expected_status=200,
+                         elapsed_ms=2 + i, cache_hits=0, cache_misses=0, invalidations=0, completions=0)
+                    for mode in ("enabled", "disabled") for phase in sorted(PHASES) for i in range(2)]
+            for row in rows:
+                if row["mode"] == "enabled":
+                    row["cache_hits"] = int(row["phase"] in ("lookup_workload", "lookup_repeat"))
+                    row["cache_misses"] = int(row["phase"] in ("post_invalidation_lookup", "automatic_post_update_lookup"))
+            write_csv(root / "measurements.csv", rows)
+            summary = summarize(rows)
+            summary[0]["mean_ms"] = 10000
+            write_csv(root / "summary.csv", summary)
+            with self.assertRaisesRegex(ValueError, "statistic disagrees"):
+                audit(root)

@@ -1,0 +1,31 @@
+# Experiment-only sixth service. Use together with compose.rest.yaml.
+services:
+  catalog-primary:
+    environment:
+      CATALOG_FRONTEND_URLS: http://frontend:5000,http://frontend-disabled:5000
+  catalog-secondary:
+    environment:
+      CATALOG_FRONTEND_URLS: http://frontend:5000,http://frontend-disabled:5000
+  frontend-disabled:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    command: ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "--worker-class", "gthread", "--threads", "8", "--access-logfile", "-", "--error-logfile", "-", "--capture-output", "app:app"]
+    environment:
+      CATALOG_URLS: http://catalog-primary:5001,http://catalog-secondary:5001
+      ORDER_URLS: http://order-primary:5002,http://order-secondary:5002
+      CACHE_ENABLED: "false"
+      FRONTEND_FORWARD_LIMIT: "3"
+      FRONTEND_RECOVERY_ENABLED: "true"
+      FRONTEND_RECOVERY_PROTECT_ALL: "true"
+      FRONTEND_RECOVERY_DB_PATH: /data/invalidations.sqlite3
+      FRONTEND_SELF_URL: http://frontend-disabled:5000
+      FRONTEND_CATALOG_PRIMARY_URL: http://catalog-primary:5001
+      FRONTEND_CATALOG_REPLICATION_TOKEN: ${CATALOG_REPLICATION_TOKEN:?Set Catalog token}
+      FRONTEND_RECOVERY_TOKEN: ${FRONTEND_RECOVERY_TOKEN:?Set Frontend token}
+    ports:
+      - "127.0.0.1:${FRONTEND_DISABLED_PORT:-5003}:5000"
+    volumes:
+      - rest_frontend_disabled_data:/data
+volumes:
+  rest_frontend_disabled_data:

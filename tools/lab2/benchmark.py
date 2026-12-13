@@ -16,12 +16,17 @@ from tools.lab2.experiments import Probe, summarize, validate_config, write_csv
 from tools.lab2.host_fixture import ROOT, host_fixture
 
 
-def mode_workload(probe, repetitions, warmup, automatic_invalidation):
+def mode_workload(probe, repetitions, warmup, automatic_invalidation, checks=None):
     stock = repetitions + warmup + 20
     probe.reset_book(1, stock, 12.5)
     initial = [probe.books(book_id) for book_id in range(1, 5)]
     for book_id in range(1, 5):
         probe.invalidate(book_id)
+    def checkpoint(phase):
+        if checks:
+            checks.checkpoint(f"round-{probe.round}-{probe.mode}-{phase}")
+
+    checkpoint("start")
 
     def measured(phase, index):
         return {"phase": phase if index >= warmup else None, "iteration": index - warmup}
@@ -34,8 +39,35 @@ def mode_workload(probe, repetitions, warmup, automatic_invalidation):
     for index in range(warmup + repetitions):
         probe.invalidate(1, iteration=index - warmup, measured=index >= warmup)
         probe.front("GET", "/info/1", **measured("post_invalidation_lookup", index))
+    checkpoint("lookups")
+    if automatic_invalidation:
+        for index in range(warmup + repetitions):
+            before = probe.books(1)
+            price = 12.51 if index % 2 == 0 else 12.50
+            updated = probe.call("PATCH", probe.settings["catalog_urls"][index % 2], "/update/1",
+                                 payload={"price": price}, **measured("synchronized_update", index))
+            if updated != probe.books(1) or updated["quantity"] != before["quantity"]:
+                raise RuntimeError("Update replicas disagree")
+            fresh = probe.front("GET", "/info/1", **measured("automatic_post_update_lookup", index))
+            if fresh != updated:
+                raise RuntimeError("Stale first lookup after automatic update")
+            for settings_url in probe.settings.get("verification_frontends", []):
+                if probe.call("GET", settings_url, "/info/1") != updated:
+                    raise RuntimeError("Peer Frontend stale")
+        probe.call("PATCH", probe.settings["catalog_urls"][0], "/update/1", payload={"price": 12.5})
+    checkpoint("updates")
     for index in range(warmup + repetitions):
-        probe.front("POST", "/purchase/1", expected=201, **measured("purchase", index))
+        receipt = probe.front("POST", "/purchase/1", expected=201, **measured("purchase", index))
+        if automatic_invalidation:
+            expected_quantity = stock - index - 1
+            direct_purchase = probe.books(1)
+            if direct_purchase["quantity"] != expected_quantity:
+                raise RuntimeError("Purchase stock mismatch")
+            for url in probe.settings["order_urls"]:
+                if probe.call("GET", url, "/attempts/" + receipt["attempt_id"]) != receipt:
+                    raise RuntimeError("Purchase attempt missing or inconsistent")
+            if checks:
+                checks.purchase(receipt)
         if index >= warmup and automatic_invalidation:
             row = probe.rows[-1]
             if row["invalidations"] < 1 or row["completions"] < 1:
@@ -47,8 +79,9 @@ def mode_workload(probe, repetitions, warmup, automatic_invalidation):
     through_frontend = probe.front("GET", "/info/1")
     if automatic_invalidation and through_frontend != direct:
         raise RuntimeError("Frontend returned stale data after an integrated purchase")
+    checkpoint("purchases")
     for row in probe.rows:
-        if row["mode"] != probe.mode or row["round"] != probe.round or not row["phase"].startswith(("lookup", "post_")):
+        if row["mode"] != probe.mode or row["round"] != probe.round or not row["phase"].startswith(("lookup", "post_", "automatic_post")):
             continue
         if probe.mode == "enabled" and row["cache_hits"] + row["cache_misses"] != 1:
             raise RuntimeError("Cannot verify cache classification from Frontend logs")
@@ -56,7 +89,7 @@ def mode_workload(probe, repetitions, warmup, automatic_invalidation):
             raise RuntimeError("Disabled Frontend still reports cache activity")
         if probe.mode == "enabled" and row["phase"] == "lookup_repeat" and row["cache_hits"] != 1:
             raise RuntimeError("Repeated lookup was not a cache hit")
-        if probe.mode == "enabled" and row["phase"] == "post_invalidation_lookup" and row["cache_misses"] != 1:
+        if probe.mode == "enabled" and row["phase"] in ("post_invalidation_lookup", "automatic_post_update_lookup") and row["cache_misses"] != 1:
             raise RuntimeError("First post-invalidation lookup was not a cache miss")
     return {"mode": probe.mode, "round": probe.round, "initial_books": initial,
             "final_catalog_book": direct, "final_frontend_book": through_frontend,
@@ -68,19 +101,19 @@ def write_report(output, rows, metadata):
     write_csv(output / "summary.csv", summaries)
     means = {(row["mode"], row["phase"]): row["mean_ms"] for row in summaries}
     lines = ["# Measured Lab 2 results", "", f"Scope: **{metadata['scope']}**.", "",
-             "These are real HTTP timings, not mocked measurements. Host baselines use unchanged",
-             "single-replica services with threaded Werkzeug in one Python process. They do not",
-             "measure Linux containers, backend replication, or automatic invalidation overhead.", "",
-             "| Mode | Phase | Successful samples | Failures | Mean ms | p95 ms | Cache hit % |",
-             "| --- | --- | ---: | ---: | ---: | ---: | ---: |"]
+             "Real HTTP measurements. The scope above identifies the deployment. Synchronized update",
+             "samples include callbacks, transaction and response transport. Callback-only samples",
+             "measure a separate protocol experiment. Purchase differences are observational.", "",
+             "| Mode | Phase | Successful samples | Failures | Mean ms | Median ms | SD ms | p95 ms | Cache hit % |",
+             "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for row in summaries:
         lines.append(f"| {row['mode']} | {row['phase']} | {row['samples']} | {row['failures']} | "
-                     f"{row['mean_ms']:.4f} | {row['p95_ms']:.4f} | {row['hit_ratio_pct']:.2f} |")
-    lines += ["", "| Comparison | Improvement with caching |", "| --- | ---: |"]
+                     f"{row['mean_ms']:.4f} | {row['p50_ms']:.4f} | {row['stdev_ms']:.4f} | {row['p95_ms']:.4f} | {row['hit_ratio_pct']:.2f} |")
+    lines += ["", "| Comparison | Observed latency reduction in enabled mode |", "| --- | ---: |"]
     for phase in ("lookup_workload", "purchase"):
         disabled, enabled = means["disabled", phase], means["enabled", phase]
         lines.append(f"| {phase} | {(disabled - enabled) / disabled * 100:.2f}% |")
-    lines += ["", "Improvement = (disabled mean − enabled mean) / disabled mean × 100.",
+    lines += ["", "Latency reduction = (disabled mean - enabled mean) / disabled mean * 100.",
               "Negative values mean the cached-mode run was slower. This is a small local",
               "experiment, not a significance claim or a production throughput estimate.", "",
               "Each round resets book 1 to the same price/stock through the public Catalog API.",
@@ -90,8 +123,9 @@ def write_report(output, rows, metadata):
               "Hit percentages on non-lookup phases have no cache interpretation.", "",
               "`lookup_repeat` in enabled mode measures hits; `post_invalidation_lookup` measures",
               "misses and first-read latency after explicit invalidation. Begin/complete are no-op",
-              "protocol requests against already consistent data. Their sum excludes database",
-              "write/synchronization time; do not call it full replicated-update overhead.", ""]
+              "protocol requests against already consistent book data. Their sum excludes Catalog",
+              "book write/synchronization time and includes durable Frontend ledger writes when",
+              "recovery is enabled; do not call it pure transport or full replicated-update overhead.", ""]
     if not metadata["automatic_invalidation"]:
         lines += ["**Backend integration pending:** current Catalog never sends the callbacks.",
                   "Purchase timings therefore exclude automatic invalidation and replication.",
@@ -101,6 +135,14 @@ def write_report(output, rows, metadata):
     lines += ["Raw samples: [measurements.csv](measurements.csv). Summary: [summary.csv](summary.csv).",
               "Run settings, fixture snapshots, platform and failure state: [metadata.json](metadata.json).",
               "Actual CLI/protocol sample: [sample-program-output.txt](sample-program-output.txt).", ""]
+    lines += ["## Figures", ""]
+    figures = [("lookup-comparison.png", "Lookup workload"), ("hit-vs-miss.png", "Observed hit versus forced miss"),
+               ("post-invalidation.png", "Post-invalidation reads"), ("purchase-comparison.png", "Purchase latency"),
+               ("consistency-overhead.png", "No-op callback durations")]
+    if metadata["automatic_invalidation"]:
+        figures.append(("automatic-consistency.png", "Synchronized updates"))
+    for filename, caption in figures:
+        lines += [f"![{caption}]({filename})", ""]
     (output / "results.md").write_text("\n".join(lines), encoding="utf-8")
     plot_results(output, means, rows, metadata["scope"])
 
@@ -128,7 +170,13 @@ def plot_results(output, means, rows, scope):
             ("lookup-comparison.png", "Lookup workload: caching enabled vs disabled", "lookup_workload"),
             ("purchase-comparison.png", "Purchase response: caching enabled vs disabled", "purchase"),
             ("post-invalidation.png", "First lookup following explicit invalidation", "post_invalidation_lookup")):
-        chart(filename, title, ["Enabled", "Disabled"], [means["enabled", phase], means["disabled", phase]])
+        if phase == "post_invalidation_lookup" and scope == "independent-rest-replicated-docker":
+            chart(filename, "First lookup after explicit or automatic invalidation",
+                  ["Explicit enabled", "Explicit disabled", "Automatic enabled", "Automatic disabled"],
+                  [means["enabled", phase], means["disabled", phase],
+                   means["enabled", "automatic_post_update_lookup"], means["disabled", "automatic_post_update_lookup"]])
+        else:
+            chart(filename, title, ["Enabled", "Disabled"], [means["enabled", phase], means["disabled", phase]])
     chart("hit-vs-miss.png", "Observed cache hit vs forced cache miss", ["Hit", "Miss after invalidation"],
           [means["enabled", "lookup_repeat"], means["enabled", "post_invalidation_lookup"]])
     pairs = {}
@@ -136,9 +184,20 @@ def plot_results(output, means, rows, scope):
         if row["mode"] == "enabled" and row["phase"] in ("invalidation_begin", "invalidation_complete"):
             key = row["round"], row["iteration"]
             pairs[key] = pairs.get(key, 0) + row["elapsed_ms"]
-    chart("consistency-overhead.png", "No-op invalidation protocol request overhead",
+    chart("consistency-overhead.png", "No-op invalidation overhead (enabled Frontend)"
+          if scope == "independent-rest-replicated-docker" else "No-op invalidation protocol request overhead",
           ["Begin", "Complete", "Begin + complete"],
           [means["enabled", "invalidation_begin"], means["enabled", "invalidation_complete"], statistics.mean(pairs.values())])
+
+    if ("enabled", "synchronized_update") in means:
+        if scope == "independent-rest-replicated-docker":
+            chart("automatic-consistency.png", "Synchronized Catalog update latency", ["Enabled", "Disabled"],
+                  [means["enabled", "synchronized_update"], means["disabled", "synchronized_update"]])
+        else:
+            chart("automatic-consistency.png", "Synchronized update and first automatic miss",
+              ["Update enabled", "Update disabled", "First miss enabled", "First read disabled"],
+              [means["enabled", "synchronized_update"], means["disabled", "synchronized_update"],
+               means["enabled", "automatic_post_update_lookup"], means["disabled", "automatic_post_update_lookup"]])
 
 
 def sample_program(config, output):
@@ -177,6 +236,11 @@ def run(config, output, repetitions, warmup, rounds):
                 "warmups_per_phase": warmup, "rounds": rounds, "observations": [],
                 "status": "running", "service_source_commit": subprocess.check_output(
                     ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()}
+    checks = None
+    if config.get("rest_replication"):
+        from tools.lab2.rest_checks import RestChecks
+        checks = RestChecks(config, output)
+        metadata["verification"] = "Untimed REST journal, version, attempt/event and readiness checks"
     try:
         for settings in config["modes"].values():
             probe = Probe("preflight", settings)
@@ -189,7 +253,7 @@ def run(config, output, repetitions, warmup, rounds):
             for mode in (("disabled", "enabled") if round_number % 2 == 0 else ("enabled", "disabled")):
                 probe = Probe(mode, config["modes"][mode], rows)
                 probe.round = round_number
-                observation = mode_workload(probe, repetitions, warmup, metadata["automatic_invalidation"])
+                observation = mode_workload(probe, repetitions, warmup, metadata["automatic_invalidation"], checks)
                 metadata["observations"].append(observation)
                 print(f"Completed round {round_number + 1}/{rounds}: cache {mode}", flush=True)
             observations = metadata["observations"][-2:]

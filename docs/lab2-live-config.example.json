@@ -1,22 +1,70 @@
 {
   "disposable": true,
-  "scope": "replicated-docker",
+  "scope": "independent-rest-replicated-docker",
   "automatic_invalidation": true,
   "modes": {
     "enabled": {
       "frontend_url": "http://localhost:5000",
       "frontend_log": "D:/bazar-disposable-logs/frontend-enabled.log",
-      "catalog_urls": ["http://localhost:5001", "http://localhost:5004"],
-      "order_urls": ["http://localhost:5002", "http://localhost:5005"],
-      "catalog_targets": ["http://catalog1:5001", "http://catalog2:5001"],
-      "order_targets": ["http://order1:5002", "http://order2:5002"],
-      "order_logs": ["D:/bazar-disposable-logs/order1.log", "D:/bazar-disposable-logs/order2.log"]
+      "catalog_urls": [
+        "http://localhost:5001",
+        "http://localhost:5004"
+      ],
+      "order_urls": [
+        "http://localhost:5002",
+        "http://localhost:5005"
+      ],
+      "catalog_targets": [
+        "http://catalog-primary:5001",
+        "http://catalog-secondary:5001"
+      ],
+      "order_targets": [
+        "http://order-primary:5002",
+        "http://order-secondary:5002"
+      ],
+      "order_logs": [
+        "D:/bazar-disposable-logs/order-primary.log",
+        "D:/bazar-disposable-logs/order-secondary.log"
+      ],
+      "frontend_token_env": "BAZAR_FRONTEND_RECOVERY_TOKEN",
+      "catalog_token_env": "BAZAR_CATALOG_REPLICATION_TOKEN",
+      "order_token_env": "BAZAR_ORDER_REPLICATION_TOKEN",
+      "verification_frontends": [
+        "http://localhost:5003"
+      ],
+      "wait_for_access_log": true
     },
     "disabled": {
       "frontend_url": "http://localhost:5003",
       "frontend_log": "D:/bazar-disposable-logs/frontend-disabled.log",
-      "catalog_urls": ["http://localhost:5001", "http://localhost:5004"],
-      "order_urls": ["http://localhost:5002", "http://localhost:5005"]
+      "catalog_urls": [
+        "http://localhost:5001",
+        "http://localhost:5004"
+      ],
+      "order_urls": [
+        "http://localhost:5002",
+        "http://localhost:5005"
+      ],
+      "catalog_targets": [
+        "http://catalog-primary:5001",
+        "http://catalog-secondary:5001"
+      ],
+      "order_targets": [
+        "http://order-primary:5002",
+        "http://order-secondary:5002"
+      ],
+      "order_logs": [
+        "D:/bazar-disposable-logs/order-primary.log",
+        "D:/bazar-disposable-logs/order-secondary.log"
+      ],
+      "frontend_token_env": "BAZAR_FRONTEND_RECOVERY_TOKEN",
+      "catalog_token_env": "BAZAR_CATALOG_REPLICATION_TOKEN",
+      "order_token_env": "BAZAR_ORDER_REPLICATION_TOKEN",
+      "verification_frontends": [
+        "http://localhost:5000"
+      ],
+      "wait_for_access_log": true
     }
-  }
+  },
+  "rest_replication": true
 }

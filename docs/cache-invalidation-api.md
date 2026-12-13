@@ -1,9 +1,9 @@
 # Frontend cache invalidation API
 
-This is the Lab 2 Step 2 integration contract for Catalog developers. The
-Frontend implements these endpoints; Catalog must integrate the calls around
-its writes and replica synchronization. This change does not implement Catalog
-or Order replication or modify their databases or Docker Compose.
+This contract was introduced in Lab 2 Step 2. The final REST Catalog coordinator
+implements it around every mutation and replica synchronization. Recovery-enabled
+Frontends persist callback state and require authentication; see the Phase 3
+section below. The JSON request and response contract remains unchanged.
 
 ## Required sequence
 
@@ -223,7 +223,12 @@ same operation. Failed synchronization, unknown write outcomes, or partial
 rollback must keep the block in place. There is no timeout-based automatic
 unblocking and no distributed transaction implemented here.
 
-## Limitations and Step 3 work
+## Historical Step 2 limitations
+
+The following list records the original checkpoint. The final REST deployment
+implements backend callbacks, authenticated fanout, durable invalidation tracking
+and restart admission as described below. Unbounded history and single-worker
+requirements still apply; do not apply legacy restart behavior to REST mode.
 
 - **Backend integration is required.** Until Catalog calls begin before every
   mutation and complete after actual convergence, cached data can still become
@@ -273,3 +278,27 @@ synchronization or deployment recovery.
 
 Verified on 2026-12-11: **52 tests passed** (14 Lab 1, 18 Step 1 Frontend, and
 20 Step 2 consistency tests), with no failures or skips. `git diff --check` passed.
+
+
+## Backend integration status, 2026-12-12
+
+Catalog now executes this contract around every supported mutation and confirms
+both SQLite book files before synchronized completion. Earlier descriptions of
+missing backend callbacks refer to the Step 2 checkpoint. The protocol and its
+restart limitations are retained. See [backend integration](lab2-backend.md).
+
+## REST deployment recovery, Phase 3
+
+Recovery-enabled Frontends durably record begin/complete state before
+acknowledging and start with protected info reads blocked. The existing request
+bodies and idempotency rules remain intact. These callbacks require
+X-Frontend-Token when FRONTEND_RECOVERY_ENABLED=true. Catalog REST callbacks
+send that header using FRONTEND_RECOVERY_TOKEN. Legacy behavior is unchanged.
+
+A fixed-primary handshake checks both Catalog replicas and their journals,
+restores tracked IDs and grants admission to a specific Frontend incarnation
+and registration ticket. Begins without Catalog journals remain pending across
+restart and require explicit coordinator reconciliation. No timeout clears them.
+See [Frontend recovery](frontend-recovery.md) for configuration, endpoints,
+startup registration and manual recovery. The earlier process-local restart
+limitations above describe legacy deployments.

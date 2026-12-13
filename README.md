@@ -1,5 +1,10 @@
 # Bazar.com
 
+For the current independent REST Lab 2 deployment, use compose.rest.yaml and
+[the startup and execution guide](docs/lab2-execution.md). See the
+[final REST performance results](docs/lab2-results.md) for the current evaluation.
+Earlier setup sections retain the Lab 1 and shared-storage workflows.
+
 Bazar.com is a Distributed and Operating Systems lab: a two-tier bookstore with
 three independent Python/Flask HTTP services. The completed implementation provides
 search, book info, and single-copy purchases through Frontend, with a host-side
@@ -440,3 +445,34 @@ docker compose down
 On unchanged seeds, the restock raises quantity from 10 to 13 and restoration
 returns it to 10, with price restored to 10.00. On existing data, the saved values
 are restored instead. `docker compose down` retains database volumes.
+
+
+## Historical shared-storage Lab 2 evaluation
+
+The earlier Lab 2 implementation added seven seeded books, two Catalogs with same-host SQLite coordination,
+two Orders sharing a durable attempt ledger, Frontend round robin, LRU caching
+and automatic invalidation. Normal operation uses one Frontend. A second
+cache-disabled Frontend supports evaluation. See [execution](docs/lab2-execution.md),
+[backend configuration and recovery](docs/lab2-backend.md), and
+[replicated measurements](docs/lab2-results.md). Lab 1 sections above retain
+their historical topology and procedures.
+
+## Independent REST deployment
+
+The normal Lab 2 REST topology is defined in compose.rest.yaml. The optional
+compose.rest.benchmark.yaml adds the cache-disabled experiment Frontend. These
+files use four independent backend volumes and one recovery-ledger volume per
+Frontend. Existing compose.yaml and compose.lab2.yaml retain the earlier
+shared-storage configuration.
+
+Copy .env.example to an ignored .env.rest.local and supply three distinct private
+tokens of at least 32 characters. Choose a project name and available ports, then
+run python -m tools.lab2.rest_start --project <name> --env-file .env.rest.local
+--build. Add --benchmark only for experiments. The command verifies topology,
+starts backends before Frontends, checks Order agreement and performs authenticated
+Frontend registration before reporting ready URLs.
+
+See [REST Docker verification](docs/lab2-rest-docker-verification.md) for actual
+commands and fault evidence, [final REST performance](docs/lab2-results.md),
+and the [submission audit](docs/lab2-submission-audit.md). Separate-machine
+execution remains unverified; the fixed-primary protocol has no automatic failover.

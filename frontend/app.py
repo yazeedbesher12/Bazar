@@ -5,7 +5,7 @@ import sys
 from collections import OrderedDict
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
-from threading import Lock
+from threading import BoundedSemaphore, Lock
 from urllib.parse import quote, urlsplit
 
 import requests
@@ -58,7 +58,7 @@ class RoundRobin:
 class LRUCache:
     """Serialize cache access, update tracking, and lookup generation checks."""
 
-    def __init__(self, capacity):
+    def __init__(self, capacity, ledger=None):
         if capacity <= 0:
             raise ValueError("CACHE_CAPACITY must be a positive integer")
         self._capacity = capacity
@@ -68,6 +68,14 @@ class LRUCache:
         # Retain completed IDs so delayed duplicate requests cannot reopen updates.
         self._operations = {}
         self._lock = Lock()
+        self.ledger = ledger
+        self.admission = None
+        if ledger:
+            for operation, book, status in ledger.load():
+                self._operations[operation] = (book, status)
+                self._generations[book] = 1
+                if status in ("pending", "failed"):
+                    self._pending.setdefault(book, set()).add(operation)
 
     def get(self, book_id):
         with self._lock:
@@ -92,8 +100,8 @@ class LRUCache:
 
     def start_lookup(self, book_id, use_cache):
         with self._lock:
-            generation = self._generations.get(book_id, 0)
-            if self._pending.get(book_id):
+            generation = self._generations.setdefault(book_id, 0)
+            if (self.admission and self.admission.state != "ready") or self._pending.get(book_id):
                 return generation, None, True
             content = self._entries.get(book_id) if use_cache else None
             if content is not None:
@@ -102,7 +110,8 @@ class LRUCache:
 
     def finish_lookup(self, book_id, generation, content):
         with self._lock:
-            if self._pending.get(book_id) or self._generations.get(book_id, 0) != generation:
+            if ((self.admission and self.admission.state != "ready")
+                    or self._pending.get(book_id) or self._generations.get(book_id, 0) != generation):
                 return False, None
             evicted_id = self._put_locked(book_id, content) if content is not None else None
             return True, evicted_id
@@ -120,6 +129,8 @@ class LRUCache:
                 if existing[0] != book_id:
                     raise ValueError("Operation ID already belongs to another book")
                 return self._update_status_locked(book_id, operation_id)
+            if self.ledger:
+                self.ledger.record(book_id, operation_id, "pending")
             self._entries.pop(book_id, None)
             self._generations[book_id] = self._generations.get(book_id, 0) + 1
             self._operations[operation_id] = (book_id, "pending")
@@ -137,6 +148,8 @@ class LRUCache:
                 if existing[1] != outcome:
                     raise ValueError("Operation already completed with another outcome")
             else:
+                if self.ledger:
+                    self.ledger.record(book_id, operation_id, outcome)
                 self._operations[operation_id] = (book_id, outcome)
                 if outcome in ("synchronized", "rolled_back"):
                     self._pending[book_id].remove(operation_id)
@@ -152,7 +165,16 @@ app.config["CACHE_ENABLED"] = cache_enabled()
 app.config["CACHE_CAPACITY"] = int(os.environ.get("CACHE_CAPACITY", "128"))
 catalog_replicas = RoundRobin(app.config["CATALOG_URLS"])
 order_replicas = RoundRobin(app.config["ORDER_URLS"])
-lookup_cache = LRUCache(app.config["CACHE_CAPACITY"])
+from frontend.recovery import enabled, install, Ledger
+
+recovery_enabled = enabled()
+ledger = Ledger(os.environ["FRONTEND_RECOVERY_DB_PATH"]) if recovery_enabled else None
+lookup_cache = LRUCache(app.config["CACHE_CAPACITY"], ledger)
+admission = install(app, lookup_cache, ledger) if recovery_enabled else None
+
+# Leave a Gunicorn thread available for begin/complete while purchases wait on Order.
+forward_limit = int(os.environ.get("FRONTEND_FORWARD_LIMIT", "0"))
+forward_slots = BoundedSemaphore(forward_limit) if forward_limit else None
 
 HTTP_TIMEOUT = (2, 45)  # Allow Order's sequential HTTP calls and short DB writes.
 MAX_INTEGER = 2**63 - 1
@@ -239,6 +261,11 @@ def reject_constant(value):
 
 def forward(operation, path, item_number=None):
     app.logger.info("frontend operation=%s book_id=%s", operation, item_number)
+    if admission and admission.protect_all:
+        with lookup_cache._lock:
+            recovering = admission.state != "ready"
+        if recovering:
+            return consistency_error(item_number)
     if operation != "info":
         return forward_request(operation, path, item_number)
 
@@ -273,15 +300,29 @@ def consistency_error(book_id):
 
 
 def forward_request(operation, path, item_number):
+    if forward_slots is None:
+        return call_replica(operation, path, item_number)
+    if not forward_slots.acquire(blocking=False):
+        return error_response("service_unavailable", 503)
+    try:
+        return call_replica(operation, path, item_number)
+    finally:
+        forward_slots.release()
+
+
+def call_replica(operation, path, item_number):
     purchase = operation == "purchase"
     known_attempt_id = None
     base_url = (order_replicas if purchase else catalog_replicas).next_url()
     app.logger.info("frontend operation=%s selected_replica=%s", operation, base_url)
     try:
         # Disable redirects as well as retries so POST cannot be replayed.
+        headers = {}
+        if purchase and "Idempotency-Key" in request.headers:
+            headers["Idempotency-Key"] = request.headers["Idempotency-Key"]
         with requests.request(
             "POST" if purchase else "GET", base_url.rstrip("/") + path,
-            timeout=HTTP_TIMEOUT, allow_redirects=False,
+            timeout=HTTP_TIMEOUT, allow_redirects=False, headers=headers,
         ) as response:
             data = json.loads(response.content, parse_float=Decimal, parse_constant=reject_constant)
             if purchase and isinstance(data, dict):

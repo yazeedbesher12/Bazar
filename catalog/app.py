@@ -3,9 +3,11 @@ import logging
 import os
 import sqlite3
 import sys
-from contextlib import closing
+from uuid import uuid4
+
+import requests
+from catalog.replication import CatalogStore, ConsistencyError, OperationConflict, notify
 from decimal import Decimal, InvalidOperation
-from pathlib import Path
 
 from flask import Flask, g, jsonify, request
 from werkzeug.exceptions import HTTPException
@@ -22,34 +24,34 @@ SEED_BOOKS = (
     (2, "RPCs for Noobs.", "distributed systems"),
     (3, "Xen and the Art of Surviving Undergraduate School.", "undergraduate school"),
     (4, "Cooking for the Impatient Undergrad.", "undergraduate school"),
+    (5, "How to finish Project 3 on time", "computer science"),
+    (6, "Why theory classes are so hard.", "computer science"),
+    (7, "Spring in the Pioneer Valley", "regional interest"),
 )
 
 
+frontend_urls = tuple(url.strip().rstrip("/") for url in
+                      os.environ.get("CATALOG_FRONTEND_URLS", "http://localhost:5000").split(",") if url.strip())
+rest_mode = bool(os.environ.get("CATALOG_REPLICA_ROLE"))
+if rest_mode:
+    from catalog.rest_replication import install
+    rest_store = None  # Installed below once serializers and routes are defined.
+    store = CatalogStore(app.config["CATALOG_DB_PATH"], None, None)
+else:
+    store = CatalogStore(app.config["CATALOG_DB_PATH"], os.environ.get("CATALOG_PRIMARY_PATH"),
+                         os.environ.get("CATALOG_MIRROR_PATH"))
+    if store.mirror and not frontend_urls:
+        raise ValueError("Replicated Catalog requires CATALOG_FRONTEND_URLS")
+
+
 def connect_db():
-    connection = sqlite3.connect(app.config["CATALOG_DB_PATH"], timeout=5)
+    connection = sqlite3.connect(store.local.as_uri() + "?mode=rw", uri=True, timeout=5)
     connection.row_factory = sqlite3.Row
     return connection
 
 
 def initialize_db():
-    Path(app.config["CATALOG_DB_PATH"]).parent.mkdir(parents=True, exist_ok=True)
-    with closing(connect_db()) as connection, connection:
-        # Serialize initialization across workers; only insert missing seed IDs.
-        connection.execute("BEGIN IMMEDIATE")
-        connection.execute("""
-            CREATE TABLE IF NOT EXISTS books (
-                id INTEGER PRIMARY KEY,
-                title TEXT NOT NULL,
-                topic TEXT NOT NULL,
-                quantity INTEGER NOT NULL CHECK (typeof(quantity) = 'integer' AND quantity >= 0),
-                price_cents INTEGER NOT NULL CHECK (typeof(price_cents) = 'integer' AND price_cents >= 0)
-            )
-        """)
-        connection.executemany(
-            "INSERT INTO books (id, title, topic, quantity, price_cents) "
-            "VALUES (?, ?, ?, 10, 1000) ON CONFLICT(id) DO NOTHING",
-            SEED_BOOKS,
-        )
+    store.initialize(SEED_BOOKS)
 
 
 def get_db():
@@ -116,7 +118,8 @@ def search(topic):
 def info(item_number):
     if item_number > MAX_INTEGER:
         return error_response("not_found", "Book not found.", 404)
-    book = get_db().execute("SELECT * FROM books WHERE id = ?", (item_number,)).fetchone()
+    book = (rest_store.read(item_number) if rest_mode else
+            get_db().execute("SELECT * FROM books WHERE id = ?", (item_number,)).fetchone())
     if book is None:
         return error_response("not_found", "Book not found.", 404)
     return jsonify(book_json(book))
@@ -157,28 +160,51 @@ def update(item_number):
     if item_number > MAX_INTEGER:
         return error_response("not_found", "Book not found.", 404)
 
-    connection = get_db()
-    # Acquire the writer lock before updating and diagnosing a failed stock guard.
-    # The context commits both changes together, or rolls back on any exception.
-    with connection:
-        connection.execute("BEGIN IMMEDIATE")
-        changed = connection.execute(
-            "UPDATE books SET quantity = quantity + ?, "
-            "price_cents = COALESCE(?, price_cents) "
-            "WHERE id = ? AND quantity >= ? AND quantity <= ?",
-            (delta, price_cents, item_number, max(0, -delta), MAX_INTEGER - max(0, delta)),
-        )
-        if changed.rowcount == 0:
-            book = connection.execute("SELECT quantity FROM books WHERE id = ?", (item_number,)).fetchone()
-            connection.rollback()
-            if book is None:
-                return error_response("not_found", "Book not found.", 404)
-            if delta < 0:
-                return error_response("insufficient_stock", "Insufficient stock.", 409)
-            return error_response("invalid_input", "Resulting quantity exceeds the SQLite range.", 400)
-        book = connection.execute("SELECT * FROM books WHERE id = ?", (item_number,)).fetchone()
-    return jsonify(book_json(book))
+    if item_number == 0:
+        return error_response("not_found", "Book not found.", 404)
+    operation_id = request.headers.get("Idempotency-Key", uuid4().hex)
+    if len(operation_id) != 32 or any(c not in "0123456789abcdef" for c in operation_id):
+        return error_response("invalid_input", "Invalid Idempotency-Key.", 400)
+
+    if rest_mode:
+        g.rest_operation_id = operation_id
+        result = rest_store.execute(operation_id, dict(book_id=item_number, delta=delta, cents=price_cents), book_json)
+        response = jsonify(result["result"])
+        response.headers["Idempotency-Key"] = operation_id
+        return response, result["status"]
+
+    app.logger.info("Catalog update book_id=%s operation_id=%s", item_number, operation_id)
+    begun = []
+    completing = False
+    try:
+        terminal = False
+        for url in frontend_urls:
+            state = notify(url, item_number, operation_id)
+            begun.append(url)
+            terminal = terminal or state in ("synchronized", "rolled_back")
+        result, status = store.mutate(operation_id, item_number, delta, price_cents, terminal, book_json)
+        completing = True
+        for url in begun:
+            notify(url, item_number, operation_id, "synchronized" if status == 200 else "rolled_back")
+    except OperationConflict as error:
+        result, status = {"error": {"code": "update_conflict", "message": str(error)}}, 409
+    except (ConsistencyError, sqlite3.Error, requests.RequestException) as error:
+        app.logger.warning("Catalog operation_id=%s book_id=%s uncertain: %s", operation_id, item_number, error)
+        if not completing:
+            for url in begun:
+                try:
+                    notify(url, item_number, operation_id, "failed")
+                except (ConsistencyError, requests.RequestException):
+                    app.logger.warning("Failure acknowledgement unavailable operation_id=%s", operation_id)
+        result, status = {"error": {"code": "consistency_unavailable",
+                                    "message": "Catalog update could not be confirmed."}}, 503
+    response = jsonify(result)
+    response.headers["Idempotency-Key"] = operation_id
+    return response, status
 
 
-initialize_db()
+if rest_mode:
+    rest_store = install(app, SEED_BOOKS, frontend_urls, book_json)
+else:
+    initialize_db()
 app.logger.info("Catalog service started")
